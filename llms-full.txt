@@ -22,6 +22,14 @@ This site is built for agents. All data below is public, stable and machine-read
 - Juz index: https://qurancomplex.ly/juz
 - Sitemaps: https://qurancomplex.ly/sitemap.xml (includes sitemap-pages.xml with all 18,847 pages and image tags)
 
+## Archive & long-term preservation
+- Source code: https://github.com/Gamingmonster2/hafs (MIT license, see /LICENSE on the repository).
+- Host-independent preview: https://gamingmonster2.github.io/hafs/
+- Preservation plan and mirror checklist: https://github.com/Gamingmonster2/hafs/blob/main/ARCHIVING.md
+- Asset rights: https://github.com/Gamingmonster2/hafs/blob/main/ASSETS-LICENSE.md
+- Citation metadata: https://github.com/Gamingmonster2/hafs/blob/main/CITATION.cff
+- If the custom domain is unavailable, use the GitHub Pages URL above and the ?mushaf=ID&page=N query form.
+
 ## Attribution
 Independent project. Page images sourced from pdfquran.com and King Fahd Complex; not affiliated with or endorsed by them.
 
