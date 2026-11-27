@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "قارئ مصاحف رقمية متعدد الروايات - إعادة بناء qurancomplex.ly",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && node scripts/build-seo.mjs && node scripts/build-ai.mjs && vite build",

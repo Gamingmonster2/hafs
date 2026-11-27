@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Quran Complex — 21-edition digital mushaf reader"
+message: "If you use this project, please cite the archived release and the repository."
+type: software
+authors:
+  - name: "Saif al-Din (Gamingmonster2)"
+repository-code: "https://github.com/Gamingmonster2/hafs"
+url: "https://qurancomplex.ly/"
+repository-artifact: "https://gamingmonster2.github.io/hafs/"
+version: "2.0.0"
+date-released: "2026-11-21"
+license: MIT
+keywords:
+  - quran
+  - mushaf
+  - qiraat
+  - hafs
+  - qaloon
+  - arabic
+  - quran-translation
+  - static-site
+  - cloudflare-workers
+abstract: >-
+  An independent, free digital Quran library combining six canonical
+  riwayahs, three Arabic mushafs and twelve translations in one React/Vite
+  application, with 18,847 indexable page URLs, machine-readable AI endpoints
+  and an offline-capable reader.
+# بعد إنشاء Release في Zenodo أضف السطر التالي برقم الـ DOI الحقيقي:
+# doi: 10.5281/zenodo.XXXXXXX
