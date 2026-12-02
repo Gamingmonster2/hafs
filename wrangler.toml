@@ -1,12 +1,37 @@
-name = "qurancomplex-router"
+name = "aether"
 main = "worker/index.js"
 compatibility_date = "2026-11-18"
 
-# البوابة تعمل على النطاق الرئيسي وكل النطاقات الفرعية.
-# DNS يجب أن يكون proxied (السحابة البرتقالية) على Cloudflare.
+# البوابة تعمل على النطاق الرئيسي والنطاقات الفرعية المذكورة صراحةً فقط.
+# ملاحظة مهمة: لا تستخدم *.qurancomplex.ly/* لأنه يبتلع النطاقات المخصصة
+# مثل archive.qurancomplex.ly ويمنعها من الوصول إلى مشروعها.
+# النطاق الرئيسي qurancomplex.ly يخدمه تحويل 301 إلى www.
 routes = [
-  { pattern = "qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
-  { pattern = "*.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "www.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+
+  { pattern = "hafs.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "qaloon.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "warsh.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "shubah.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "susi.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "douri.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+
+  { pattern = "standard1.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "standard2.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "big.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+
+  { pattern = "anko.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "chinese.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "english.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "french.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "hausa.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "indonesian.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "portuguese.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "tamil.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "telugu.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "turkish.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "urdu.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
+  { pattern = "vietnami.qurancomplex.ly/*", zone_name = "qurancomplex.ly" },
 ]
 
 [vars]
