@@ -157,6 +157,22 @@ export default function App() {
     }
   }, [dataReady, totalPages])
 
+  /* تلميح مرة واحدة لكل رواية: الرسم يختلف عن حفص وهذا ليس خطأً مطبعياً.
+     يمنع خلط القراء بين الروايات (نفس سبب انخفاض تقييم تطبيقات قالون في المتاجر). */
+  useEffect(() => {
+    if (mushaf.kind !== 'riwayah' || mushaf.id === 'hafs') return
+    const key = `qurancomplex:riwayah-note:${mushaf.id}`
+    try {
+      if (window.localStorage.getItem(key)) return
+      window.localStorage.setItem(key, '1')
+    } catch {
+      /* تجاهل */
+    }
+    showToast(
+      `هذه رواية ${mushaf.riwayah} — رسمها وضبطها يختلفان عن حفص، وهذا هو الرسم الصحيح للرواية وليس خطأً مطبعياً.`,
+    )
+  }, [mushaf.id, mushaf.kind, mushaf.riwayah, showToast])
+
   /* استعادة الجلسة وعلامة القراءة عند تغيير المصحف */
   useEffect(() => {
     let saved: { page?: unknown; zoom?: unknown } | null = null
