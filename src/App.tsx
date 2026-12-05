@@ -63,8 +63,10 @@ export default function App() {
     return coverCount(initialMushaf) + 1
   })
   const [zoom, setZoom] = useState(100)
-  /** الوضع الافتراضي: الصفحة كلها ملاءمة للشاشة، بلا حاجة لتكبير أو تصغير */
-  const [fitMode, setFitMode] = usePersistentState<boolean>('qurancomplex:fit', true)
+  /** الوضع الافتراضي: الصفحة كلها ملاءمة للشاشة، بلا حاجة لتكبير أو تصغير.
+      لا يُحفظ إيقاف الملاءمة بين الزيارات — كل زيارة تبدأ بالقراءة المريحة،
+      ومن يكبّر صفحته يعود للملاءمة بضغطة مزدوجة على الصفحة. */
+  const [fitMode, setFitMode] = useState(true)
   const [theme, setTheme] = usePersistentState<Theme>('qurancomplex:theme', 'light')
   const [clarity, setClarity] = usePersistentState<boolean>('qurancomplex:clarity', false)
   const [turnSound, setTurnSound] = usePersistentState<boolean>('qurancomplex:turn-sound', true)
@@ -476,6 +478,7 @@ export default function App() {
         onPrevious={previousPage}
         onZoomSet={handleZoomSet}
         onToggleUi={toggleUi}
+        onFitReset={enableFit}
       />
 
       <BottomBar

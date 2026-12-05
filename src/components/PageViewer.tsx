@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import type { CSSProperties, TouchEvent } from 'react'
+import type { CSSProperties, MouseEvent, TouchEvent } from 'react'
 import type { ImageStatus } from '../types'
 import { clampZoom } from '../zoom'
 
@@ -18,6 +18,8 @@ interface PageViewerProps {
   onZoomSet: (zoom: number) => void
   /** الضغط على الصفحة يخفي أو يُظهر كل أدوات الواجهة */
   onToggleUi: () => void
+  /** الضغط المزدوج يعيد الصفحة إلى وضع الملاءمة الكاملة */
+  onFitReset?: () => void
 }
 
 export function PageViewer({
@@ -33,12 +35,14 @@ export function PageViewer({
   onPrevious,
   onZoomSet,
   onToggleUi,
+  onFitReset,
 }: PageViewerProps) {
   const viewerRef = useRef<HTMLElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const pinch = useRef<{ distance: number; zoom: number } | null>(null)
   const didSwipe = useRef(false)
   const didPinch = useRef(false)
+  const lastTapTime = useRef(0)
 
   function distanceBetween(a: TouchEvent['touches'][number], b: TouchEvent['touches'][number]) {
     return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
@@ -91,14 +95,21 @@ export function PageViewer({
     didSwipe.current = true
   }
 
-  /** نقرة واحدة على الصفحة تخفي أو تُظهر الأدوات (بعد استبعاد السحب والقرّب) */
-  function handlePageClick() {
+  /** نقرة واحدة تخفي/تُظهر الأدوات؛ نقرة مزدوجة تعيد الملاءمة الكاملة للشاشة */
+  function handlePageClick(event: MouseEvent<HTMLDivElement>) {
     if (didSwipe.current) {
       didSwipe.current = false
       return
     }
     if (didPinch.current) {
       didPinch.current = false
+      return
+    }
+    const now = Date.now()
+    const isDoubleTap = event.detail >= 2 || now - lastTapTime.current < 320
+    lastTapTime.current = now
+    if (isDoubleTap) {
+      onFitReset?.()
       return
     }
     onToggleUi()

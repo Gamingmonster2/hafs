@@ -48,6 +48,12 @@ html[data-theme="dark"] {
 
 * { box-sizing: border-box; }
 
+/* منع تكبير النص التلقائي وتثبيت القياس — الصفحة تُلائم الشاشة وحدها */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html, body, #root { height: 100%; }
 
 body {
@@ -262,7 +268,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .viewer[data-fit="true"] {
   overflow: hidden;
   align-items: stretch;
-  padding: 8px;
+  /* هامش بسيط حول الصفحة؛ تقلص القاعدة في الأجهزة الصغيرة بالعرضي */
+  padding: clamp(6px, 1.5vw, 14px);
 }
 .viewer[data-fit="true"] .page-frame {
   flex: 1 1 auto;
@@ -618,3 +625,16 @@ html[data-focus="true"] .page-error { color: #fff; }
 .sound-btn { font-size: 16px; }
 .sound-btn.is-muted { opacity: .55; }
 .sound-toggle { margin-top: 8px; }
+
+/* ---------- وضع القراءة العرضي: كل بكسل عمودي للصفحة ----------
+   مثل تطبيقات المصاحف: في العرضي تصغر الأشرطة وتكاد الصفحة تملأ الشاشة */
+@media (orientation: landscape) and (max-height: 540px) {
+  .toolbar { min-height: 44px; padding: 4px clamp(10px, 2vw, 18px); }
+  .brand-mark { width: 30px; height: 30px; font-size: 17px; }
+  .mushaf-thumb { width: 32px; height: 44px; }
+  .brand-text strong { font-size: 12px; }
+  .brand-text span { display: none; }
+  .bottom-bar { padding: 5px 10px calc(5px + env(safe-area-inset-bottom)); gap: 8px; }
+  .nav-btn { width: 32px; height: 32px; font-size: 18px; }
+  .viewer[data-fit="true"] { padding: 4px; }
+}
