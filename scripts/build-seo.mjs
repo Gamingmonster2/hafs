@@ -333,7 +333,9 @@ const styles = `
   .thumb img{width:100%;height:auto;display:block}
   .thumb span{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.62);color:#fff;font-size:11px;text-align:center;padding:2px}
   .thumb-image{width:100%;max-width:80px;height:auto;display:block;margin:8px auto 0;border-radius:6px;border:1px solid var(--border)}
-  .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .btn{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;border:1px solid var(--gold)}
+  .btn--ghost{background:transparent;color:var(--gold)}
   .pager a{color:var(--gold);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:8px 18px;background:var(--card)}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   footer a{color:var(--gold);text-decoration:none}
@@ -407,8 +409,8 @@ function juzPage(number) {
   const name = JUZ_NAMES[String(number)] || ''
   const shownSurahs = surahs.slice(0, 6).map((surah) => `${surah.name}${englishSurah(surah) ? ` (${englishSurah(surah)})` : ''}`).join('، ') + (surahs.length > 6 ? ' وغيرها' : '')
   const canonical = `${SITE}${juzPath(number)}`
-  const title = `جزء ${number}${name ? ` — ${name}` : ''} | صفحات ${start}-${end} من مصحف المدينة النبوية | Quran Complex`
-  const description = `الجزء ${number}${name ? ` المعروف بـ${name}` : ''} من مصحف المدينة النبوية، الصفحات ${start} إلى ${end}، يضم ${shownSurahs}. تصفحه مصوّراً في 21 إصداراً من الروايات والمصاحف والترجمات مع فهرس السور.`
+  const title = `الجزء ${number}${name ? ` (${name})` : ''} — قراءة كاملة مصوّرة | صفحات ${start}-${end} | Quran Complex`
+  const description = `اقرأ الجزء ${number}${name ? ` (${name})` : ''} من القرآن الكريم كاملاً — مصحف المدينة النبوية المصوّر، من الصفحة ${start} إلى ${end} (${surahs.length} سور: ${shownSurahs}). افتحه مباشرة في القارئ أو تصفحه في 21 إصداراً (روايات وترجمات).`
 
   const surahRows = surahs.map((surah) => (
     `<li><span>${surah.number}. ${xml(surah.name)}${englishSurah(surah) ? ` — ${xml(englishSurah(surah))}` : ''}</span><small>ص ${surah.page}</small></li>`
@@ -418,7 +420,7 @@ function juzPage(number) {
     const page = juzRange(mushaf, number).start
     return `<a class="mushaf-card" href="${readerUrl(mushaf, page)}">
           <img class="mushaf-card__cover" src="${xml(coverUrl(mushaf))}" alt="" loading="lazy" decoding="async" width="36" height="52">
-          <span><strong>${xml(mushaf.short)}</strong><small>من الصفحة ${page} إلى ${juzRange(mushaf, number).end}</small></span>
+          <span><strong>${xml(mushaf.short)}</strong><small>من صفحة ${page} إلى ${juzRange(mushaf, number).end}</small></span>
           <span aria-hidden="true">←</span>
         </a>`
   }).join('\n        ')
@@ -433,7 +435,7 @@ function juzPage(number) {
         ?? mushaf.index.surahs[0]
       const en = englishSurah(pageSurah)
       thumbs.push(`<a class="thumb" href="https://${mushaf.host}/page/${page}" aria-label="صفحة ${page} — ${xml(mushaf.short)}">
-            <img src="${xml(image)}" alt="صفحة ${page} في ${xml(editionLabel(mushaf))} — سورة ${xml(pageSurah.name)}${en ? ` (${xml(en)})` : ''} — جزء ${number}" loading="lazy" decoding="async">
+            <img src="${xml(image)}" alt="صفحة ${page} من ${xml(editionLabel(mushaf))} — سورة ${xml(pageSurah.name)}${en ? ` (${xml(en)})` : ''} — جزء ${number}" loading="lazy" decoding="async">
             <span>${page}</span>
           </a>`)
     }
@@ -442,10 +444,10 @@ function juzPage(number) {
 
   const previous = number > 1
     ? `<a href="${SITE}${juzPath(number - 1)}">← الجزء ${number - 1}</a>`
-    : ''
+    : '<span aria-hidden="true"></span>'
   const next = number < 30
     ? `<a href="${SITE}${juzPath(number + 1)}">الجزء ${number + 1} →</a>`
-    : ''
+    : '<span aria-hidden="true"></span>'
 
   const schema = {
     '@context': 'https://schema.org',
@@ -454,7 +456,7 @@ function juzPage(number) {
       {
         '@type': 'CollectionPage',
         '@id': `${canonical}#page`,
-        name: `جزء ${number}${name ? ` — ${name}` : ''}`,
+        name: `الجزء ${number}${name ? ` — ${name}` : ''}`,
         description,
         url: canonical,
         inLanguage: 'ar',
@@ -465,7 +467,7 @@ function juzPage(number) {
             position: index + 1,
             item: {
               '@type': 'WebPage',
-              name: `جزء ${number} — رواية ${mushaf.riwayah}`,
+              name: `الجزء ${number} — مصحف ${mushaf.riwayah}`,
               url: readerUrl(mushaf, juzRange(mushaf, number).start),
             },
           })),
@@ -474,15 +476,19 @@ function juzPage(number) {
       breadcrumb([
         { name: 'الرئيسية', url: `${SITE}/` },
         { name: 'فهرس الأجزاء', url: `${SITE}/juz` },
-        { name: `جزء ${number}`, url: canonical },
+        { name: `الجزء ${number}`, url: canonical },
       ]),
     ],
   }
 
   const body = `    <header>
-      <span class="eyebrow">مصحف المدينة النبوية · الجزء ${number} من 30</span>
-      <h1>جزء ${number}${name ? ` — ${name}` : ''}</h1>
-      <p class="lead">من الصفحة ${start} إلى الصفحة ${end}، ويضم ${surahs.length} سورة. صفحات مصوّرة كاملة في 21 إصداراً، مع فهرس دقيق وانتقال مباشر إلى أي صفحة.</p>
+      <span class="eyebrow">فهرس المصحف الشريف — الجزء ${number} من 30</span>
+      <h1>الجزء ${number}${name ? ` — ${name}` : ''}</h1>
+      <p class="lead">من الصفحة ${start} إلى الصفحة ${end} (${end - start + 1} صفحة) ويشمل ${surahs.length} سورة. اقرأه كاملاً مصوّراً في مصحف المدينة النبوية، أو اختر من 21 إصداراً (روايات وترجمات).</p>
+      <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="${readerUrl(sample, start)}">افتح الجزء ${number} في القارئ ←</a>
+        <a class="btn btn--ghost" href="${SITE}/juz">فهرس كل الأجزاء</a>
+      </p>
     </header>
 
     <section class="panel">
@@ -493,20 +499,22 @@ function juzPage(number) {
     </section>
 
     <section class="panel">
-      <h2>معاينة صفحات الجزء ${number} في المصاحف والترجمات</h2>
-      <p class="lead">اضغط على أي صفحة لفتحها في قارئ الرواية المقابلة بحجم كامل.</p>
+      <h2>تصفح صفحات الجزء ${number} في الروايات والمصاحف</h2>
+      <p class="lead">اضغط على أي صفحة لتفتحها في أصلها المصوّر بالحجم الكامل.</p>
         ${galleries}
     </section>
 
     <section class="panel">
-      <h2>اقرأ الجزء ${number} حسب الرواية</h2>
+      <h2>افتح الجزء ${number} حسب المصحف</h2>
       <div class="mushaf-grid">
         ${cards}
       </div>
     </section>
 
     <nav class="pager" aria-label="التنقل بين الأجزاء">
-      ${previous}${next}
+      ${previous}
+      <a href="${SITE}/juz">كل الأجزاء</a>
+      ${next}
     </nav>`
 
   return renderPage({
@@ -619,9 +627,10 @@ function riwayahPage(mushaf) {
 
 /* ---------- صفحتا الفهرس ---------- */
 function juzHubPage() {
+  const sample = data[0]
   const canonical = `${SITE}/juz`
-  const title = 'فهرس أجزاء القرآن الكريم — 30 جزءاً في 21 مصحفاً وترجمة | Quran Complex'
-  const description = 'فهرس كامل لأجزاء القرآن الكريم الثلاثين، مع صفحات مصوّرة لكل جزء في ست روايات وثلاثة مصاحف عربية واثنتي عشرة ترجمة.'
+  const title = 'فهرس أجزاء القرآن الكريم — 30 جزءاً للقراءة المصوّرة | Quran Complex'
+  const description = 'فهرس أجزاء القرآن الكريم الثلاثين (1-30) مع أسماء الأجزاء ونطاق الصفحات وعدد السور. افتح أي جزء مباشرة في القارئ المصوّر ضمن 21 إصداراً (روايات وترجمات).'
   const cards = Array.from({ length: 30 }, (_, index) => {
     const number = index + 1
     const range = juzRange(data[0], number)
@@ -650,9 +659,13 @@ function juzHubPage() {
     ],
   }
   const body = `    <header>
-      <span class="eyebrow">مصحف المدينة النبوية · 604 صفحة</span>
-      <h1>فهرس الأجزاء</h1>
-      <p class="lead">ثلاثون جزءاً من القرآن الكريم، لكل جزء صفحته الخاصة التي تضم معاينة صفحاته في كل المصاحف والترجمات وأرقامها حسب ترقيم المدينة.</p>
+      <span class="eyebrow">فهرس المصحف الشريف</span>
+      <h1>أجزاء القرآن الكريم الثلاثون</h1>
+      <p class="lead">يُقسَّم المصحف إلى ثلاثين جزءاً. اختر جزءاً لتتصفحه صفحةً صفحة، أو افتحه مباشرة في القارئ. كل جزء يعرض سوره ونطاق صفحاته في 21 مصحفاً وترجمة.</p>
+      <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <a class="btn" href="${readerUrl(sample, 1)}">افتح المصحف في القارئ ←</a>
+        <a class="btn btn--ghost" href="${SITE}/riwayat">تصفح الروايات</a>
+      </p>
     </header>
     <section class="panel">
       <h2>اختر الجزء</h2>
