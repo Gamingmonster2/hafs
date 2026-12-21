@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import type { ContactMode } from '../contactApi'
 
 interface BottomBarProps {
   page: number
@@ -19,6 +20,7 @@ interface BottomBarProps {
   onToggleBookmark: () => void
   onGoToBookmark: () => void
   onCachePage: () => void
+  onOpenContact: (mode: ContactMode) => void
 }
 
 export function BottomBar({
@@ -38,6 +40,7 @@ export function BottomBar({
   onToggleBookmark,
   onGoToBookmark,
   onCachePage,
+  onOpenContact,
 }: BottomBarProps) {
   const [draft, setDraft] = useState(String(pageNumber))
 
@@ -104,6 +107,15 @@ export function BottomBar({
         </button>
         <button type="button" className="tool-btn" onClick={onCachePage} title="حفظ هذه الصفحة للقراءة دون اتصال">
           💾<span>أوفلاين</span>
+        </button>
+        <button
+          type="button"
+          className="tool-btn"
+          onClick={() => onOpenContact('feedback')}
+          title="ملاحظة سريعة أو رسالة أو تعليق"
+          aria-label="فتح نافذة التواصل"
+        >
+          📨<span>تواصل</span>
         </button>
       </div>
 

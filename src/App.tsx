@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BottomBar } from './components/BottomBar'
+import { ContactDialog } from './components/ContactDialog'
 import { PageIndexDrawer } from './components/PageIndexDrawer'
 import { PageViewer } from './components/PageViewer'
 import { Toolbar } from './components/Toolbar'
@@ -7,6 +8,7 @@ import { clampPage, coverCount, getMushaf, imagePageFromNumber, mushafs, pageLab
 import { usePersistentState } from './hooks/usePersistentState'
 import { playPageTurnSound, preloadPageTurnSound } from './pageTurnSound'
 import { applyReaderSeo } from './seo'
+import type { ContactMode } from './contactApi'
 import type { ImageStatus, MushafData, Theme } from './types'
 import { clampZoom, zoomStep } from './zoom'
 
@@ -75,6 +77,8 @@ export default function App() {
   const installPrompt = useRef<InstallPromptEvent | null>(null)
   const [bookmark, setBookmark] = useState<number | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [contactOpen, setContactOpen] = useState(false)
+  const [contactMode, setContactMode] = useState<ContactMode>('feedback')
   const [status, setStatus] = useState<ImageStatus>('loading')
   const [retryCount, setRetryCount] = useState(0)
   const [data, setData] = useState<MushafData>({ pages: [] })
@@ -516,6 +520,18 @@ export default function App() {
           if (bookmark !== null) goTo(bookmark)
         }}
         onCachePage={() => void cacheCurrentPage()}
+        onOpenContact={(mode) => { setContactMode(mode); setContactOpen(true) }}
+      />
+
+      <ContactDialog
+        open={contactOpen}
+        initialMode={contactMode}
+        onClose={() => setContactOpen(false)}
+        edition={mushaf.shortName}
+        pageNumber={pageNumber}
+        onDone={showToast}
+        site="مجمع القرآن الرقمي"
+        section="قارئ المصاحف"
       />
 
       <PageIndexDrawer

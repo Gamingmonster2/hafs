@@ -1,0 +1,14 @@
+# انسخ هذا الملف إلى .dev.vars للتجربة المحلية، ثم ضع القيم الحقيقية هناك.
+# لا ترفع .dev.vars إلى المستودع.
+
+TELEGRAM_BOT_TOKEN=here-goes-the-bot-token
+TELEGRAM_CHAT_ID=123456789
+# عدة وجهات مسموحة أيضاً: 123456789,-1001234567890
+
+# اختياري: Topics داخل سوبرغروب واحد
+TELEGRAM_FEEDBACK_THREAD_ID=
+TELEGRAM_MESSAGE_THREAD_ID=
+TELEGRAM_COMMENT_THREAD_ID=
+
+# اختياري: اسم ثابت يظهر أعلى الرسالة
+SITE_NAME=

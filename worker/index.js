@@ -1,3 +1,5 @@
+import { handleTelegramApi } from './telegram'
+
 /**
  * بوابة qurancomplex.ly: صفحة هبوط على النطاق الرئيسي، وتوجيه ذكي للنطاقات الفرعية.
  * التصميم يستخدم design tokens بأسلوب shadcn/ui وتأثيرات Magic UI
@@ -1119,6 +1121,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     const hostname = url.hostname.replace(/^www\./, '').toLowerCase()
+
+    // التواصل: بوت تيليجرام واحد يخدم كل المواقع، وكل موقع يرسل اسمه وقسمه.
+    if (url.pathname.startsWith('/api/')) {
+      return handleTelegramApi(request, env, url)
+    }
 
     if (url.pathname === '/health') {
       return json({
