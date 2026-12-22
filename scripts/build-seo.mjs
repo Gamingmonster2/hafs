@@ -15,6 +15,8 @@ mkdirSync(seoDir, { recursive: true })
 const SITE = 'https://qurancomplex.ly'
 const REPO = 'https://github.com/Gamingmonster2/hafs'
 const today = new Date().toISOString().slice(0, 10)
+const SITE_PUBLISHED = '2026-11-18'
+const SITE_AUTHOR = 'مجمع القرآن الرقمي'
 const COVERS = 3 // الصور 1-3 أغلفة، صفحة المصحف 1 = الصورة 4
 
 function readJson(name) {
@@ -261,7 +263,7 @@ function pageSeo(mushaf, page) {
   const notice = mushaf.index.juzApproximate ? '<p>صفحات الأجزاء تقديرية (≈)؛ أرقام السور من ملف المصدر.</p>' : ''
   const body = `<h1>${xml(surah.name)}${enName ? ` (${xml(enName)})` : ''}</h1><p>صفحة ${page} من ${total} — الجزء ${juz.number} — ${xml(edition)}</p>${enLine}<section class="panel"><img src="${xml(image)}" alt="${xml(caption)}" width="640" decoding="async" fetchpriority="high"><p class="cap">${xml(caption)} — pdfquran.com / مجمع الملك فهد</p></section><nav>${prev}${next}</nav><p><a href="${readerUrl(mushaf, page)}">اقرأ الصفحة في القارئ الكامل</a></p>${notice}`
 
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${xml(title)}</title><meta name="description" content="${xml(description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${pageUrl}"><meta property="og:title" content="${xml(title)}"><meta property="og:description" content="${xml(description)}"><meta property="og:type" content="article"><meta property="og:url" content="${pageUrl}"><meta property="og:image" content="${xml(image)}"><meta property="og:image:alt" content="${xml(caption)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${xml(image)}"><meta name="twitter:image:alt" content="${xml(caption)}"><style>${pageStyles}</style><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main class="wrap">${body}<footer><a href="${SITE}/">الرئيسية</a> · <a href="${SITE}/riwayat">كل المصاحف</a></footer></main></body></html>`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${xml(title)}</title><meta name="description" content="${xml(description)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="${pageUrl}"><meta property="og:title" content="${xml(title)}"><meta property="og:description" content="${xml(description)}"><meta property="og:type" content="article"><meta property="og:url" content="${pageUrl}"><meta property="og:image" content="${xml(image)}"><meta property="og:image:alt" content="${xml(caption)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${xml(image)}"><meta name="twitter:image:alt" content="${xml(caption)}"><style>${pageStyles}</style><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main class="wrap">${body}<footer><a href="${SITE}/">الرئيسية</a> · <a href="${SITE}/riwayat">كل المصاحف</a></footer></main></body></html>`
 }
 
 const pageEntriesForSitemap = []
@@ -336,13 +338,15 @@ const styles = `
   .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
   .btn{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;border:1px solid var(--gold)}
   .btn--ghost{background:transparent;color:var(--gold)}
+  .faq h3{margin:18px 0 4px;font-size:1.02rem;color:var(--gold)}
+  .faq p{margin:0 0 6px}
   .pager a{color:var(--gold);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:8px 18px;background:var(--card)}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   footer a{color:var(--gold);text-decoration:none}
   @media(max-width:600px){.wrap{padding:28px 14px 48px}.panel{padding:20px}}
 `
 
-function renderPage({ title, description, canonical, schema, body, ogImage, ogImageAlt }) {
+function renderPage({ title, description, canonical, schema, body, ogImage, ogImageAlt, article }) {
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -350,15 +354,19 @@ function renderPage({ title, description, canonical, schema, body, ogImage, ogIm
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${xml(title)}</title>
   <meta name="description" content="${xml(description)}">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <link rel="canonical" href="${canonical}">
   <meta property="og:title" content="${xml(title)}">
   <meta property="og:description" content="${xml(description)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${article ? 'article' : 'website'}">
   <meta property="og:locale" content="ar">
   <meta property="og:url" content="${canonical}">
   ${ogImage ? `<meta property="og:image" content="${xml(ogImage)}">` : ''}
   ${ogImageAlt ? `<meta property="og:image:alt" content="${xml(ogImageAlt)}">` : ''}
+  ${article ? `<meta property="article:published_time" content="${article.published}T00:00:00Z">
+  <meta property="article:modified_time" content="${article.modified}T00:00:00Z">
+  <meta property="article:author" content="${xml(article.author)}">
+  <meta property="article:section" content="${xml(article.section)}">` : ''}
   <link rel="manifest" href="/manifest.webmanifest">
   <style>${styles}</style>
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
@@ -398,6 +406,45 @@ function breadcrumb(items) {
       name: item.name,
       item: item.url,
     })),
+  }
+}
+
+/** صفحات الأسئلة الشائعة: نفس المحتوى يظهر للزائر ويُقرأ آلياً في FAQPage */
+function faqSchema(faqs, canonical) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
+}
+
+function faqSection(title, faqs) {
+  return `<section class="panel faq">
+      <h2>${xml(title)}</h2>
+      ${faqs.map((item) => `<h3>${xml(item.q)}</h3>
+      <p>${item.html || xml(item.a)}</p>`).join('\n      ')}
+    </section>`
+}
+
+function articleSchema({ canonical, title, description, image, section }) {
+  return {
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: title,
+    description,
+    url: canonical,
+    mainEntityOfPage: canonical,
+    inLanguage: 'ar',
+    ...(image ? { image: [image] } : {}),
+    author: { '@type': 'Organization', name: SITE_AUTHOR, url: `${SITE}/` },
+    publisher: { '@type': 'Organization', name: SITE_AUTHOR, url: `${SITE}/` },
+    datePublished: SITE_PUBLISHED,
+    dateModified: today,
+    articleSection: section,
   }
 }
 
@@ -449,6 +496,32 @@ function juzPage(number) {
     ? `<a href="${SITE}${juzPath(number + 1)}">الجزء ${number + 1} →</a>`
     : '<span aria-hidden="true"></span>'
 
+  const firstSurah = sample.index.surahs.find((surah) => start <= surah.endPage) ?? sample.index.surahs[0]
+  const lastSurah = [...sample.index.surahs].reverse().find((surah) => end >= surah.page) ?? firstSurah
+  const surahCount = sample.index.surahs.filter((surah) => surah.page <= end && surah.endPage >= start).length
+  const pageTotal = end - start + 1
+  const juzFaqs = [
+    {
+      q: `ما الجزء ${number} من القرآن الكريم؟`,
+      a: `هو الجزء ${number} من ثلاثين جزءاً${name ? `، ويُعرف بـ«${name}»` : ''}. يمتد من الصفحة ${start} إلى الصفحة ${end} في مصحف المدينة النبوية، أي ${pageTotal} صفحة، ويضم ${surahCount} سورة.`,
+    },
+    {
+      q: `من أي سورة يبدأ الجزء ${number} وينتهي؟`,
+      a: firstSurah.number === lastSurah.number
+        ? `يقع هذا الجزء كله داخل سورة ${firstSurah.name}، من الصفحة ${start} إلى الصفحة ${end}.`
+        : `يبدأ داخل سورة ${firstSurah.name} عند الصفحة ${start}، وينتهي داخل سورة ${lastSurah.name} عند الصفحة ${end}.`,
+    },
+    {
+      q: `كيف أقرأ الجزء ${number} كاملاً؟`,
+      a: `افتحه في القارئ من الصفحة ${start}، ثم انتقل بين الصفحات بالسحب أو الأسهم، أو استخدم فهرس السور والأجزاء للانتقال المباشر.`,
+      html: `افتحه <a href="${readerUrl(sample, start)}">في القارئ من الصفحة ${start}</a>، ثم انتقل بين الصفحات بالسحب أو الأسهم، أو استخدم فهرس السور والأجزاء للانتقال المباشر.`,
+    },
+    {
+      q: `هل يتوفر الجزء ${number} بالروايات والترجمات؟`,
+      a: 'نعم، في 21 إصداراً: ست روايات وثلاثة مصاحف عربية واثنتا عشرة ترجمة. صفحات الأجزاء في الترجمات تقديرية وتظهر بعلامة ≈.',
+    },
+  ]
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -473,6 +546,14 @@ function juzPage(number) {
           })),
         },
       },
+      articleSchema({
+        canonical,
+        title,
+        description,
+        image: imageForPage(sample, start),
+        section: 'القرآن الكريم',
+      }),
+      faqSchema(juzFaqs, canonical),
       breadcrumb([
         { name: 'الرئيسية', url: `${SITE}/` },
         { name: 'فهرس الأجزاء', url: `${SITE}/juz` },
@@ -511,6 +592,8 @@ function juzPage(number) {
       </div>
     </section>
 
+    ${faqSection(`أسئلة شائعة عن الجزء ${number}`, juzFaqs)}
+
     <nav class="pager" aria-label="التنقل بين الأجزاء">
       ${previous}
       <a href="${SITE}/juz">كل الأجزاء</a>
@@ -525,6 +608,7 @@ function juzPage(number) {
     body,
     ogImage: imageForPage(sample, start),
     ogImageAlt: `${imageName(sample, start).label} — صفحة ${start} — ${sample.short}`,
+    article: { published: SITE_PUBLISHED, modified: today, author: SITE_AUTHOR, section: 'القرآن الكريم' },
   })
 }
 
@@ -553,6 +637,29 @@ function riwayahPage(mushaf) {
     `<a class="mushaf-card" href="${SITE}/riwayah/${item.id}"><span><strong>${xml(item.short)}</strong><small>فتح فهرس الرواية</small></span><span aria-hidden="true">←</span></a>`
   )).join('\n        ')
 
+  const riwayahFaqs = [
+    {
+      q: `ما هذا الإصدار: ${editionLabel(mushaf)}؟`,
+      a: `هو إصدار مصوّر من مصحف المدينة النبوية بعنوان «${editionLabel(mushaf)}»، يتكون من ${pageCount(mushaf)} صفحة مصوّرة بجودة عالية، مع فهرس كامل للسور والأجزاء.`,
+    },
+    {
+      q: 'كم صفحة في هذا الإصدار؟',
+      a: `${pageCount(mushaf)} صفحة مصوّرة. الترجمات لها ترقيمها الخاص لأنها كتب مستقلة، ولا تطابق بالضرورة ترقيم المصحف العربي البالغ 604 صفحات.`,
+    },
+    {
+      q: 'هل يمكن القراءة دون اتصال؟',
+      a: 'نعم، بعد فتح الصفحة مرة يمكن حفظها للقراءة دون اتصال، ويمكن تثبيت الموقع كتطبيق على الجوال.',
+    },
+    {
+      q: 'كيف أبدأ من جزء معين؟',
+      a: 'استخدم فهرس الأجزاء في هذه الصفحة: ثلاثون جزءاً مع نطاق صفحات كل جزء في هذا الإصدار تحديداً، واضغط أي جزء لتفتح صفحاته في القارئ.',
+    },
+    ...(mushaf.index.juzApproximate ? [{
+      q: 'لماذا أرقام صفحات الأجزاء تقديرية؟',
+      a: 'لأن هذه الترجمة لا تحمل ترقيم المصحف العربي. حُسبت بدايات الأجزاء بنسبة موضع بداية الجزء داخل سورته في مصحف المدينة، ثم طُبّقت على صفحات السورة في الترجمة. لذلك تظهر بعلامة ≈. أما أسماء السور وترتيبها وصفحات بدايتها فمأخوذة من إشارات ملف PDF الأصلي وهي المعتمدة.',
+    }] : []),
+  ]
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -577,6 +684,7 @@ function riwayahPage(mushaf) {
           })),
         },
       },
+      faqSchema(riwayahFaqs, canonical),
       breadcrumb([
         { name: 'الرئيسية', url: `${SITE}/` },
         { name: 'الفهرس حسب الرواية', url: `${SITE}/riwayat` },
@@ -612,7 +720,9 @@ function riwayahPage(mushaf) {
       <div class="mushaf-grid">
         ${other}
       </div>
-    </section>`
+    </section>
+
+    ${faqSection('أسئلة شائعة عن هذا الإصدار', riwayahFaqs)}`
 
   return renderPage({
     title,
@@ -636,6 +746,32 @@ function juzHubPage() {
     const range = juzRange(data[0], number)
     return `<a class="juz-card" href="${SITE}${juzPath(number)}"><strong>جزء ${number} — ${xml(JUZ_NAMES[String(number)] || '')}</strong><small>ص ${range.start}–${range.end}</small></a>`
   }).join('\n        ')
+  const juzPageCounts = Array.from({ length: 30 }, (_, index) => {
+    const range = juzRange(data[0], index + 1)
+    return range.end - range.start + 1
+  })
+  const hubFaqs = [
+    {
+      q: 'كم جزءاً في القرآن الكريم؟',
+      a: 'ثلاثون جزءاً. لكل جزء صفحة مستقلة هنا: من الجزء 1 حتى الجزء 30، وجزء عم (30) وجزء تبارك (29) لهما عنوانان مختصران أيضاً.',
+    },
+    {
+      q: 'هل الأجزاء الثلاثون متساوية في عدد الصفحات؟',
+      a: `لا. في مصحف المدينة النبوية تتراوح صفحة الجزء الواحد بين ${Math.min(...juzPageCounts)} و${Math.max(...juzPageCounts)} صفحة تقريباً، لأن الأجزاء تُقسَّم بحسب مواضع متفق عليها لا بعدد ثابت من الصفحات.`,
+    },
+    {
+      q: 'كيف أجد جزءاً معيناً بسرعة؟',
+      a: 'اختره من الشبكة أعلاه، أو افتح الرابط المباشر /juz-<الرقم> (مثل /juz-17). داخل القارئ يمكنك أيضاً فتح فهرس السور والأجزاء والانتقال للحزب أو الجزء المطلوب.',
+    },
+    {
+      q: 'ما معنى أسماء الأجزاء مثل «عم» أو «اقترب للناس»؟',
+      a: 'الاسم هو أول كلمة أو عبارة تبدأ بها آيات الجزء، وهي أسماء متعارف عليها للدلالة لا لفظاً رسمياً من المصحف. أسماء الأجزاء هنا مأخوذة من ملف موحد داخل المشروع.',
+    },
+    {
+      q: 'هل يمكن قراءة الجزء بأي رواية أو ترجمة؟',
+      a: 'نعم. صفحات كل جزء تعرض 21 إصداراً: ست روايات وثلاثة مصاحف عربية واثنتا عشرة ترجمة. صفحات الأجزاء في الترجمات تقديرية وتظهر بعلامة ≈.',
+    },
+  ]
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -655,6 +791,7 @@ function juzHubPage() {
           })),
         },
       },
+      faqSchema(hubFaqs, canonical),
       breadcrumb([{ name: 'الرئيسية', url: `${SITE}/` }, { name: 'فهرس الأجزاء', url: canonical }]),
     ],
   }
@@ -672,7 +809,8 @@ function juzHubPage() {
       <div class="juz-grid">
         ${cards}
       </div>
-    </section>`
+    </section>
+    ${faqSection('أسئلة شائعة عن الأجزاء', hubFaqs)}`
   return renderPage({ title, description, canonical, schema, body })
 }
 
@@ -695,6 +833,21 @@ function riwayatHubPage() {
         ${items.map(card).join('\n        ')}
       </div>
     </section>`).join('\n\n    ')
+  const kindCount = (kind) => data.filter((item) => item.kind === kind).length
+  const riwayatFaqs = [
+    {
+      q: 'كم إصداراً في الموقع؟',
+      a: `${data.length} إصداراً: ${kindCount('riwayah')} روايات من مصحف المدينة النبوية، و${kindCount('edition')} مصاحف عربية، و${kindCount('translation')} ترجمة إلى لغات مختلفة.`,
+    },
+    {
+      q: 'ما الفرق بين الرواية والترجمة؟',
+      a: 'الرواية هي صفحات المصحف العربي كما تُقرأ برواية معينة (حفص، قالون، ورش...). المصاحف العربية إصدارات كاملة من pdfquran. أما الترجمة فهي كتاب مستقل بلغة أخرى، لها ترقيم صفحاتها الخاص ولا يطابق ترقيم المصحف العربي.',
+    },
+    {
+      q: 'لماذا تختلف أرقام صفحات الأجزاء في الترجمات؟',
+      a: 'لأن ملفات الترجمة لا تحمل ترقيم المصحف العربي. حُسبت بدايات الأجزاء بنسبة موضع بداية الجزء داخل سورته، لذلك تظهر بعلامة ≈ وليست مطابقة مؤكدة. أسماء السور وترتيبها وصفحات بدايتها مأخوذة من إشارات ملف PDF الأصلي.',
+    },
+  ]
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -714,6 +867,7 @@ function riwayatHubPage() {
           })),
         },
       },
+      faqSchema(riwayatFaqs, canonical),
       breadcrumb([{ name: 'الرئيسية', url: `${SITE}/` }, { name: 'المصاحف والترجمات', url: canonical }]),
     ],
   }
@@ -723,6 +877,7 @@ function riwayatHubPage() {
       <p class="lead">اختر الرواية أو الإصدار أو الترجمة لتصفح الصفحات المصوّرة، أو ابدأ من فهرس الأجزاء الثلاثين.</p>
     </header>
     ${sections}
+    ${faqSection('أسئلة شائعة عن الإصدارات', riwayatFaqs)}
     <p class="lead"><a href="${SITE}/juz">انتقل إلى فهرس الأجزاء</a></p>`
   return renderPage({ title, description, canonical, schema, body })
 }

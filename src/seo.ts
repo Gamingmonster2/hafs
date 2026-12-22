@@ -132,7 +132,7 @@ export function applyReaderSeo(
   document.title = title
   upsertMeta('name', 'description', description)
   upsertMeta('name', 'keywords', keywords)
-  upsertMeta('name', 'robots', 'index, follow')
+  upsertMeta('name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large')
   upsertMeta('property', 'og:site_name', 'مجمع القرآن الرقمي')
   upsertMeta('property', 'og:title', title)
   upsertMeta('property', 'og:description', description)

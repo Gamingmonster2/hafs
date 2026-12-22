@@ -215,7 +215,7 @@ const landingHtml = `<!DOCTYPE html>
   <meta name="keywords" content="قرآن كريم, رواية حفص, رواية قالون, رواية ورش, رواية شعبة, رواية السوسي, رواية الدوري, ترجمة القرآن, مصحف المدينة, مجمع القرآن الرقمي, قراءات قرآنية">
   <meta property="og:title" content="مجمع القرآن الرقمي | QURAN COMPLEX">
   <meta property="og:description" content="ست روايات من مصحف المدينة النبوية في قارئ رقمي سريع يعمل على كل الأجهزة.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar">
   <meta property="og:url" content="https://qurancomplex.ly/">
