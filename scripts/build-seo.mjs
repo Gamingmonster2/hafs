@@ -705,6 +705,7 @@ function riwayahPage(mushaf) {
       <div class="mushaf-grid">
         <a class="mushaf-card" href="${readerUrl(mushaf, 1)}"><span><strong>الفاتحة — الصفحة 1</strong><small>افتح القارئ مباشرة</small></span><span aria-hidden="true">←</span></a>
         <a class="mushaf-card" href="${readerUrl(mushaf, juzAmmaPage)}"><span><strong>جزء عم — الصفحة ${juzAmmaPage}</strong><small>افتح القارئ مباشرة</small></span><span aria-hidden="true">←</span></a>
+        <a class="mushaf-card" href="https://archive.qurancomplex.ly/mushaf-pdf/"><span><strong>ملفات مصحف المدينة PDF</strong><small>حمّل النسخة الكاملة من الأرشيف</small></span><span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -875,6 +876,7 @@ function riwayatHubPage() {
       <span class="eyebrow">مجمع القرآن الرقمي · 21 إصداراً</span>
       <h1>المصاحف والترجمات</h1>
       <p class="lead">اختر الرواية أو الإصدار أو الترجمة لتصفح الصفحات المصوّرة، أو ابدأ من فهرس الأجزاء الثلاثين.</p>
+      <p class="lead"><a href="https://archive.qurancomplex.ly/mushaf-pdf/">تحميل مصحف المدينة PDF من الأرشيف ↗</a></p>
     </header>
     ${sections}
     ${faqSection('أسئلة شائعة عن الإصدارات', riwayatFaqs)}
