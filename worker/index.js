@@ -1,4 +1,4 @@
-import { handleTelegramApi } from './telegram'
+﻿import { handleTelegramApi } from './telegram'
 
 /**
  * بوابة qurancomplex.ly: صفحة هبوط على النطاق الرئيسي، وتوجيه ذكي للنطاقات الفرعية.
@@ -1137,7 +1137,7 @@ export default {
       })
     }
 
-    const mushaf = ROUTES[hostname]
+    const mushaf = ROUTES[hostname] \|\| \x27hafs\x27
 
     // وكيل ذكي يطلب تمثيلاً JSON مضغوطاً لأي صفحة بدل زحف صفحات HTML.
     if (url.searchParams.get('format') === 'json') {
