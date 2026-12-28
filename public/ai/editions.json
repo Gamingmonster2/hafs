@@ -1,6 +1,6 @@
 {
-  "site": "https://qurancomplex.ly",
-  "generated": "2026-11-27",
+  "site": "https://www.qurancomplex.ly",
+  "generated": "2026-12-28",
   "description": "21 Quran editions: six riwayahs, three Arabic mushafs, twelve translations. Each has 18,847 individually indexable page images in total.",
   "editions": [
     {
@@ -9,11 +9,11 @@
       "titleEn": "Hafs Quran",
       "kind": "riwayah",
       "host": "https://hafs.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/hafs",
-      "cover": "https://qurancomplex.ly/images/covers/hafs.webp",
-      "preview": "https://qurancomplex.ly/images/previews/hafs.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/hafs",
+      "cover": "https://www.qurancomplex.ly/images/covers/hafs.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/hafs.webp",
       "pageCount": 640,
-      "firstPage": "https://qurancomplex.ly/page/hafs/1",
+      "firstPage": "https://hafs.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
@@ -29,11 +29,11 @@
       "titleEn": "Qaloon Quran",
       "kind": "riwayah",
       "host": "https://qaloon.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/qaloon",
-      "cover": "https://qurancomplex.ly/images/covers/qaloon.webp",
-      "preview": "https://qurancomplex.ly/images/previews/qaloon.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/qaloon",
+      "cover": "https://www.qurancomplex.ly/images/covers/qaloon.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/qaloon.webp",
       "pageCount": 640,
-      "firstPage": "https://qurancomplex.ly/page/qaloon/1",
+      "firstPage": "https://qaloon.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
@@ -49,11 +49,11 @@
       "titleEn": "Warsh Quran",
       "kind": "riwayah",
       "host": "https://warsh.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/warsh",
-      "cover": "https://qurancomplex.ly/images/covers/warsh.webp",
-      "preview": "https://qurancomplex.ly/images/previews/warsh.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/warsh",
+      "cover": "https://www.qurancomplex.ly/images/covers/warsh.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/warsh.webp",
       "pageCount": 640,
-      "firstPage": "https://qurancomplex.ly/page/warsh/1",
+      "firstPage": "https://warsh.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
@@ -69,11 +69,11 @@
       "titleEn": "Shubah Quran",
       "kind": "riwayah",
       "host": "https://shubah.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/shubah",
-      "cover": "https://qurancomplex.ly/images/covers/shubah.webp",
-      "preview": "https://qurancomplex.ly/images/previews/shubah.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/shubah",
+      "cover": "https://www.qurancomplex.ly/images/covers/shubah.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/shubah.webp",
       "pageCount": 640,
-      "firstPage": "https://qurancomplex.ly/page/shubah/1",
+      "firstPage": "https://shubah.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
@@ -89,11 +89,11 @@
       "titleEn": "Susi Quran",
       "kind": "riwayah",
       "host": "https://susi.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/susi",
-      "cover": "https://qurancomplex.ly/images/covers/susi.webp",
-      "preview": "https://qurancomplex.ly/images/previews/susi.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/susi",
+      "cover": "https://www.qurancomplex.ly/images/covers/susi.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/susi.webp",
       "pageCount": 624,
-      "firstPage": "https://qurancomplex.ly/page/susi/1",
+      "firstPage": "https://susi.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
@@ -109,11 +109,11 @@
       "titleEn": "Douri Quran",
       "kind": "riwayah",
       "host": "https://douri.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/douri",
-      "cover": "https://qurancomplex.ly/images/covers/douri.webp",
-      "preview": "https://qurancomplex.ly/images/previews/douri.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/douri",
+      "cover": "https://www.qurancomplex.ly/images/covers/douri.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/douri.webp",
       "pageCount": 640,
-      "firstPage": "https://qurancomplex.ly/page/douri/1",
+      "firstPage": "https://douri.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
@@ -129,18 +129,18 @@
       "titleEn": "Standard Mushaf 1",
       "kind": "arabic",
       "host": "https://standard1.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/standard1",
-      "cover": "https://qurancomplex.ly/images/covers/standard1.webp",
-      "preview": "https://qurancomplex.ly/images/previews/standard1.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/standard1",
+      "cover": "https://www.qurancomplex.ly/images/covers/standard1.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/standard1.webp",
       "pageCount": 604,
-      "firstPage": "https://qurancomplex.ly/page/standard1/1",
+      "firstPage": "https://standard1.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://standard1.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/standard1/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/standard1/al-fatihah-page-1.webp"
       }
     },
     {
@@ -149,18 +149,18 @@
       "titleEn": "Standard Mushaf 2",
       "kind": "arabic",
       "host": "https://standard2.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/standard2",
-      "cover": "https://qurancomplex.ly/images/covers/standard2.webp",
-      "preview": "https://qurancomplex.ly/images/previews/standard2.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/standard2",
+      "cover": "https://www.qurancomplex.ly/images/covers/standard2.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/standard2.webp",
       "pageCount": 604,
-      "firstPage": "https://qurancomplex.ly/page/standard2/1",
+      "firstPage": "https://standard2.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://standard2.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/standard2/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/standard2/al-fatihah-page-1.webp"
       }
     },
     {
@@ -169,18 +169,18 @@
       "titleEn": "Large Mushaf",
       "kind": "arabic",
       "host": "https://big.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/big",
-      "cover": "https://qurancomplex.ly/images/covers/big.webp",
-      "preview": "https://qurancomplex.ly/images/previews/big.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/big",
+      "cover": "https://www.qurancomplex.ly/images/covers/big.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/big.webp",
       "pageCount": 604,
-      "firstPage": "https://qurancomplex.ly/page/big/1",
+      "firstPage": "https://big.qurancomplex.ly/page/1",
       "juzApproximate": false,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://big.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/big/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/big/al-fatihah-page-1.webp"
       }
     },
     {
@@ -189,18 +189,18 @@
       "titleEn": "Anko translation",
       "kind": "translation",
       "host": "https://anko.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/anko",
-      "cover": "https://qurancomplex.ly/images/covers/anko.webp",
-      "preview": "https://qurancomplex.ly/images/previews/anko.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/anko",
+      "cover": "https://www.qurancomplex.ly/images/covers/anko.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/anko.webp",
       "pageCount": 1208,
-      "firstPage": "https://qurancomplex.ly/page/anko/1",
+      "firstPage": "https://anko.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://anko.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/anko/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/anko/al-fatihah-page-1.webp"
       }
     },
     {
@@ -209,18 +209,18 @@
       "titleEn": "Chinese translation",
       "kind": "translation",
       "host": "https://chinese.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/chinese",
-      "cover": "https://qurancomplex.ly/images/covers/chinese.webp",
-      "preview": "https://qurancomplex.ly/images/previews/chinese.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/chinese",
+      "cover": "https://www.qurancomplex.ly/images/covers/chinese.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/chinese.webp",
       "pageCount": 1227,
-      "firstPage": "https://qurancomplex.ly/page/chinese/1",
+      "firstPage": "https://chinese.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://chinese.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/chinese/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/chinese/al-fatihah-page-1.webp"
       }
     },
     {
@@ -229,18 +229,18 @@
       "titleEn": "English translation",
       "kind": "translation",
       "host": "https://english.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/english",
-      "cover": "https://qurancomplex.ly/images/covers/english.webp",
-      "preview": "https://qurancomplex.ly/images/previews/english.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/english",
+      "cover": "https://www.qurancomplex.ly/images/covers/english.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/english.webp",
       "pageCount": 694,
-      "firstPage": "https://qurancomplex.ly/page/english/1",
+      "firstPage": "https://english.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://english.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/english/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/english/al-fatihah-page-1.webp"
       }
     },
     {
@@ -249,18 +249,18 @@
       "titleEn": "French translation",
       "kind": "translation",
       "host": "https://french.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/french",
-      "cover": "https://qurancomplex.ly/images/covers/french.webp",
-      "preview": "https://qurancomplex.ly/images/previews/french.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/french",
+      "cover": "https://www.qurancomplex.ly/images/covers/french.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/french.webp",
       "pageCount": 988,
-      "firstPage": "https://qurancomplex.ly/page/french/1",
+      "firstPage": "https://french.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://french.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/french/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/french/al-fatihah-page-1.webp"
       }
     },
     {
@@ -269,18 +269,18 @@
       "titleEn": "Hausa translation",
       "kind": "translation",
       "host": "https://hausa.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/hausa",
-      "cover": "https://qurancomplex.ly/images/covers/hausa.webp",
-      "preview": "https://qurancomplex.ly/images/previews/hausa.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/hausa",
+      "cover": "https://www.qurancomplex.ly/images/covers/hausa.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/hausa.webp",
       "pageCount": 960,
-      "firstPage": "https://qurancomplex.ly/page/hausa/1",
+      "firstPage": "https://hausa.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://hausa.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/hausa/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/hausa/al-fatihah-page-1.webp"
       }
     },
     {
@@ -289,18 +289,18 @@
       "titleEn": "Indonesian translation",
       "kind": "translation",
       "host": "https://indonesian.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/indonesian",
-      "cover": "https://qurancomplex.ly/images/covers/indonesian.webp",
-      "preview": "https://qurancomplex.ly/images/previews/indonesian.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/indonesian",
+      "cover": "https://www.qurancomplex.ly/images/covers/indonesian.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/indonesian.webp",
       "pageCount": 1131,
-      "firstPage": "https://qurancomplex.ly/page/indonesian/1",
+      "firstPage": "https://indonesian.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://indonesian.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/indonesian/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/indonesian/al-fatihah-page-1.webp"
       }
     },
     {
@@ -309,18 +309,18 @@
       "titleEn": "Portuguese translation",
       "kind": "translation",
       "host": "https://portuguese.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/portuguese",
-      "cover": "https://qurancomplex.ly/images/covers/portuguese.webp",
-      "preview": "https://qurancomplex.ly/images/previews/portuguese.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/portuguese",
+      "cover": "https://www.qurancomplex.ly/images/covers/portuguese.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/portuguese.webp",
       "pageCount": 1069,
-      "firstPage": "https://qurancomplex.ly/page/portuguese/1",
+      "firstPage": "https://portuguese.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://portuguese.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/portuguese/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/portuguese/al-fatihah-page-1.webp"
       }
     },
     {
@@ -329,18 +329,18 @@
       "titleEn": "Tamil translation",
       "kind": "translation",
       "host": "https://tamil.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/tamil",
-      "cover": "https://qurancomplex.ly/images/covers/tamil.webp",
-      "preview": "https://qurancomplex.ly/images/previews/tamil.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/tamil",
+      "cover": "https://www.qurancomplex.ly/images/covers/tamil.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/tamil.webp",
       "pageCount": 1219,
-      "firstPage": "https://qurancomplex.ly/page/tamil/1",
+      "firstPage": "https://tamil.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://tamil.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/tamil/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/tamil/al-fatihah-page-1.webp"
       }
     },
     {
@@ -349,18 +349,18 @@
       "titleEn": "Telugu translation",
       "kind": "translation",
       "host": "https://telugu.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/telugu",
-      "cover": "https://qurancomplex.ly/images/covers/telugu.webp",
-      "preview": "https://qurancomplex.ly/images/previews/telugu.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/telugu",
+      "cover": "https://www.qurancomplex.ly/images/covers/telugu.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/telugu.webp",
       "pageCount": 1294,
-      "firstPage": "https://qurancomplex.ly/page/telugu/1",
+      "firstPage": "https://telugu.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://telugu.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/telugu/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/telugu/al-fatihah-page-1.webp"
       }
     },
     {
@@ -369,18 +369,18 @@
       "titleEn": "Turkish translation",
       "kind": "translation",
       "host": "https://turkish.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/turkish",
-      "cover": "https://qurancomplex.ly/images/covers/turkish.webp",
-      "preview": "https://qurancomplex.ly/images/previews/turkish.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/turkish",
+      "cover": "https://www.qurancomplex.ly/images/covers/turkish.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/turkish.webp",
       "pageCount": 646,
-      "firstPage": "https://qurancomplex.ly/page/turkish/1",
+      "firstPage": "https://turkish.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://turkish.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/turkish/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/turkish/al-fatihah-page-1.webp"
       }
     },
     {
@@ -389,18 +389,18 @@
       "titleEn": "Urdu translation",
       "kind": "translation",
       "host": "https://urdu.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/urdu",
-      "cover": "https://qurancomplex.ly/images/covers/urdu.webp",
-      "preview": "https://qurancomplex.ly/images/previews/urdu.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/urdu",
+      "cover": "https://www.qurancomplex.ly/images/covers/urdu.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/urdu.webp",
       "pageCount": 1768,
-      "firstPage": "https://qurancomplex.ly/page/urdu/1",
+      "firstPage": "https://urdu.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://urdu.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/urdu/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/urdu/al-fatihah-page-1.webp"
       }
     },
     {
@@ -409,18 +409,18 @@
       "titleEn": "Vietnamese translation",
       "kind": "translation",
       "host": "https://vietnami.qurancomplex.ly",
-      "home": "https://qurancomplex.ly/riwayah/vietnami",
-      "cover": "https://qurancomplex.ly/images/covers/vietnami.webp",
-      "preview": "https://qurancomplex.ly/images/previews/vietnami.webp",
+      "home": "https://www.qurancomplex.ly/riwayah/vietnami",
+      "cover": "https://www.qurancomplex.ly/images/covers/vietnami.webp",
+      "preview": "https://www.qurancomplex.ly/images/previews/vietnami.webp",
       "pageCount": 1207,
-      "firstPage": "https://qurancomplex.ly/page/vietnami/1",
+      "firstPage": "https://vietnami.qurancomplex.ly/page/1",
       "juzApproximate": true,
       "surahCount": 114,
       "example": {
         "surah": "الفاتحة",
         "page": 1,
         "pageUrl": "https://vietnami.qurancomplex.ly/page/1",
-        "imageUrl": "https://qurancomplex.ly/images/vietnami/al-fatihah-page-1.webp"
+        "imageUrl": "https://www.qurancomplex.ly/images/vietnami/al-fatihah-page-1.webp"
       }
     }
   ]

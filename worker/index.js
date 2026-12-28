@@ -7,7 +7,10 @@ import { handleTelegramApi } from './telegram'
  */
 
 const DEFAULT_READER_BASE = 'https://gamingmonster2.github.io/hafs/'
-const ROUTER_VERSION = '6.1-glass-previews'
+const ROUTER_VERSION = '6.2-per-host-sitemaps'
+const MAIN_ORIGIN = 'https://www.qurancomplex.ly'
+// مفتاح IndexNow عام للتحقق من ملكية النطاقات لدى محركات البحث (يُنشر علناً في /<key>.txt، ليس سراً).
+const INDEXNOW_KEY = 'a519dfa7fd6ccf1327221561bcc979fa'
 
 const RIWAYAHS = ['hafs', 'qaloon', 'warsh', 'shubah', 'susi', 'douri']
 
@@ -73,15 +76,15 @@ const LANDING_SCHEMA = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://qurancomplex.ly/#website',
+      '@id': 'https://www.qurancomplex.ly/#website',
       name: 'مجمع القرآن الرقمي',
-      url: 'https://qurancomplex.ly/',
+      url: 'https://www.qurancomplex.ly/',
       inLanguage: 'ar',
       description: 'روايات ومصاحف وترجمات مصوّرة في قارئ رقمي سريع يعمل على كل الأجهزة.',
     },
     {
       '@type': 'ItemList',
-      '@id': 'https://qurancomplex.ly/#mushafs',
+      '@id': 'https://www.qurancomplex.ly/#mushafs',
       name: 'المصاحف والترجمات',
       itemListElement: EDITIONS.map((item, index) => ({
         '@type': 'ListItem',
@@ -97,8 +100,7 @@ const LANDING_SCHEMA = {
 const SEO_FILES = new Set([
   '/robots.txt',
   '/sitemap.xml',
-  '/sitemap-mushafs.xml',
-  '/sitemap-pages.xml',
+  '/sitemaps/main.xml',
   '/sitemap-images.xml',
   '/sitemap-images-amma.xml',
   '/sitemap-images-tabarak.xml',
@@ -129,13 +131,25 @@ const SEO_ALIASES = {
   '/juz-amma': '/seo/juz-amma.html',
   '/juz-tabarak': '/seo/juz-tabarak.html',
 }
-for (let number = 1; number <= 30; number++) {
+// الأجزاء 1–28 لها ملفات juz-N.html، أما 29 و30 فملفاهما juz-tabarak وjuz-amma (يُحوَّلان أدناه)
+for (let number = 1; number <= 28; number++) {
   SEO_ALIASES[`/juz-${number}`] = `/seo/juz-${number}.html`
   SEO_ALIASES[`/juz/${number}`] = `/seo/juz-${number}.html`
 }
 for (const { id } of EDITIONS) {
   SEO_ALIASES[`/riwayah/${id}`] = `/seo/riwayah-${id}.html`
   SEO_ALIASES[`/riwayah-${id}`] = `/seo/riwayah-${id}.html`
+}
+
+/** مسارات قديمة أو غير قانونية على النطاق الرئيسي تُحوَّل 301 إلى عنوانها Canonical */
+const LEGACY_MAIN_REDIRECTS = {
+  '/juz-29': '/juz-tabarak',
+  '/juz/29': '/juz-tabarak',
+  '/juz-30': '/juz-amma',
+  '/juz/30': '/juz-amma',
+  '/index.html': '/',
+  '/riwayah/duri': '/riwayah/douri',
+  '/riwayah-duri': '/riwayah/douri',
 }
 
 /** أي ملف داخل seo/ يُسمح بتمريره (صفحات مولّدة، بما فيها صفحات المصاحف لكل صفحة) */
@@ -169,9 +183,8 @@ const SEO_CONTENT_TYPES = {
   '.ico': 'image/x-icon',
 }
 
-/** اسم النطاق الفرعي → معرّف الرواية في التطبيق */
+/** اسم النطاق الفرعي → معرّف الرواية في التطبيق (يطابق wrangler.toml تماماً) */
 const ROUTES = Object.fromEntries(EDITIONS.map(({ id }) => [`${id}.qurancomplex.ly`, id]))
-ROUTES['duri.qurancomplex.ly'] = 'douri'
 
 /** بيانات SEO ثابتة لكل مصحف: تُحقن في HTML المُمرَّر قبل تشغيل JavaScript */
 const MUSHAF_SEO = Object.fromEntries(
@@ -218,10 +231,10 @@ const landingHtml = `<!DOCTYPE html>
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar">
-  <meta property="og:url" content="https://qurancomplex.ly/">
+  <meta property="og:url" content="https://www.qurancomplex.ly/">
   <meta name="twitter:card" content="summary_large_image">
   <title>مجمع القرآن الرقمي | QURAN COMPLEX</title>
-  <link rel="canonical" href="https://qurancomplex.ly/">
+  <link rel="canonical" href="https://www.qurancomplex.ly/">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -811,8 +824,8 @@ ${EDITION_CARDS}
           <a href="/juz-26">26 · حم</a>
           <a href="/juz-27">27 · قال فما خطبكم</a>
           <a href="/juz-28">28 · قد سمع الله</a>
-          <a href="/juz-29">29 · تبارك الذي</a>
-          <a href="/juz-30">30 · عم</a>
+          <a href="/juz-tabarak">29 · تبارك الذي</a>
+          <a href="/juz-amma">30 · عم</a>
         </div>
         <div class="index-grid index-grid--riwayat">
           <a href="/riwayat">كل المصاحف والترجمات</a>
@@ -959,7 +972,7 @@ function imageForRequestedPage(imageUrl, page, startPage) {
 }
 
 /** ردّ JSON مضغوط لوكيل ذكي يطلب ?format=json على أي صفحة مصوّرة */
-async function pageJsonResponse(env, edition, page, pathname) {
+async function pageJsonResponse(env, edition, page) {
   const base = new URL(env.READER_BASE || DEFAULT_READER_BASE)
   const target = new URL('ai/pages.json', base)
   const source = await fetch(target.toString(), { cf: { cacheEverything: true, cacheTtl: 86400 } })
@@ -986,7 +999,7 @@ async function pageJsonResponse(env, edition, page, pathname) {
     juz: found ? found.juz : null,
     juzApproximate: Boolean(ed.juzApproximate),
     pageUrl: `https://${edition}.qurancomplex.ly/page/${page}`,
-    canonicalUrl: `https://qurancomplex.ly${pathname}`,
+    canonicalUrl: `https://${edition}.qurancomplex.ly/page/${page}`,
     imageUrl: found ? imageForRequestedPage(found.imageUrl, page, found.page) : null,
     neighbors: {
       prev: page > 1 ? page - 1 : null,
@@ -1066,7 +1079,7 @@ function applyPageMeta(html, meta) {
     name: meta.title,
     description: meta.description,
     inLanguage: 'ar',
-    isPartOf: { '@id': 'https://qurancomplex.ly/#website' },
+    isPartOf: { '@id': 'https://www.qurancomplex.ly/#website' },
     ...(meta.image ? {
       primaryImageOfPage: {
         '@type': 'ImageObject',
@@ -1117,10 +1130,105 @@ async function serveReaderFile(env, readerPath) {
   })
 }
 
+/** robots.txt لكل نطاق يشير إلى خريطة ذلك النطاق نفسه فقط (تكتشفه محركات البحث تلقائياً) */
+function robotsTxtResponse(host) {
+  const body = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    '# مساعدات الوكلاء الأذكياء: دليل جاهز وبيانات JSON بطلب واحد',
+    'User-agent: GPTBot',
+    'Allow: /',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    `Sitemap: https://${host}/sitemap.xml`,
+    '',
+  ].join('\n')
+  return new Response(body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Content-Type-Options': 'nosniff',
+      'X-QC-Router': ROUTER_VERSION,
+    },
+  })
+}
+
+function redirectResponse(to) {
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: new URL(to, MAIN_ORIGIN).toString(),
+      'Cache-Control': 'public, max-age=3600',
+      'X-QC-Router': ROUTER_VERSION,
+    },
+  })
+}
+
+function plainNotFoundResponse() {
+  return new Response('Not Found', {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-QC-Router': ROUTER_VERSION,
+    },
+  })
+}
+
+/** صفحة 404 حقيقية على النطاق الرئيسي بدل إرجاع صفحة الهبوط بكود 200 (soft-404) */
+function htmlNotFoundResponse() {
+  const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>الصفحة غير موجودة (404) | مجمع القرآن الرقمي</title>
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f6f4;color:#18181b;font-family:'Cairo',system-ui,sans-serif;direction:rtl;padding:20px}
+    main{max-width:560px;text-align:center;background:rgba(255,255,255,.75);border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:36px 28px}
+    h1{color:#b8892b;font-size:2rem;margin:0 0 12px}
+    p{color:#52525b;line-height:1.9}
+    nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+    a{color:#b8892b;text-decoration:none;border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:8px 18px;font-weight:600}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>الصفحة غير موجودة (404)</h1>
+    <p>المسار الذي طلبته غير موجود على هذا النطاق. يمكنك الانتقال إلى الواجهة الرئيسية أو فهرس الأجزاء أو فهرس المصاحف.</p>
+    <nav>
+      <a href="${MAIN_ORIGIN}/">الرئيسية</a>
+      <a href="${MAIN_ORIGIN}/juz">فهرس الأجزاء</a>
+      <a href="${MAIN_ORIGIN}/riwayat">المصاحف والترجمات</a>
+    </nav>
+  </main>
+</body>
+</html>`
+  return new Response(html, {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-QC-Router': ROUTER_VERSION,
+    },
+  })
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
-    const hostname = url.hostname.replace(/^www\./, '').toLowerCase()
+    const requestHost = url.hostname.toLowerCase()
+    const hostname = requestHost.replace(/^www\./, '')
 
     // التواصل: بوت تيليجرام واحد يخدم كل المواقع، وكل موقع يرسل اسمه وقسمه.
     if (url.pathname.startsWith('/api/')) {
@@ -1137,28 +1245,84 @@ export default {
       })
     }
 
-    const mushaf = ROUTES[hostname] || 'hafs'
+    const mushaf = ROUTES[hostname]
+
+    // ملف مفتاح IndexNow في جذر كل نطاق من النطاقات الـ22 (يتطلبه البروتوكول لكل host على حدة).
+    if (url.pathname === `/${INDEXNOW_KEY}.txt`) {
+      return new Response(INDEXNOW_KEY, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+          'X-Content-Type-Options': 'nosniff',
+          'X-QC-Router': ROUTER_VERSION,
+        },
+      })
+    }
+
+    // robots.txt و /sitemap.xml لكل نطاق على حدة: لا تختلط النطاقات داخل أي خريطة.
+    if (url.pathname === '/robots.txt') {
+      return robotsTxtResponse(requestHost)
+    }
+    if (url.pathname === '/sitemap.xml') {
+      return serveReaderFile(env, mushaf ? `/sitemaps/${mushaf}.xml` : '/sitemap.xml')
+    }
+    // الملفات القديمة المختلطة النطاقات لم تعد صالحة؛ تُرجع 404 بدل تقديم خرائط خاطئة.
+    if (url.pathname === '/sitemap-mushafs.xml' || url.pathname === '/sitemap-pages.xml') {
+      return plainNotFoundResponse()
+    }
+    // على النطاقات الفرعية لا تُقدَّم ملفات خرائط تخص نطاقات أخرى.
+    if (mushaf && (url.pathname.startsWith('/sitemaps/') || url.pathname.startsWith('/sitemap-'))) {
+      return plainNotFoundResponse()
+    }
 
     // وكيل ذكي يطلب تمثيلاً JSON مضغوطاً لأي صفحة بدل زحف صفحات HTML.
     if (url.searchParams.get('format') === 'json') {
       const parsed = parsePagePath(url.pathname, mushaf)
-      if (parsed) return pageJsonResponse(env, parsed.edition, parsed.page, url.pathname)
+      if (parsed) return pageJsonResponse(env, parsed.edition, parsed.page)
     }
 
-    // بيانات SEO على النطاق الرئيسي: تُقرأ من نسخة القارئ المنشورة فلا يتكرر تخزينها في الـ Worker.
     const pageAlias = pageSeoAlias(url.pathname, mushaf)
-    const seoPath = SEO_ALIASES[url.pathname] ?? pageAlias ?? url.pathname
-    if (!mushaf && (SEO_FILES.has(seoPath) || AI_FILES.has(url.pathname) || isGeneratedSeoFile(seoPath) || url.pathname.startsWith('/images/'))) {
-      return serveReaderFile(env, url.pathname.startsWith('/images/') ? readerImagePath(url.pathname) : seoPath)
+
+    if (!mushaf) {
+      // النطاق الرئيسي www.qurancomplex.ly
+      const cleanPath = url.pathname.replace(/\/+$/, '') || '/'
+      if (LEGACY_MAIN_REDIRECTS[cleanPath]) {
+        return redirectResponse(LEGACY_MAIN_REDIRECTS[cleanPath])
+      }
+      // /page/<id>/<n> على النطاق الرئيسي يحوّل إلى الصفحة Canonical على نطاق الإصدار
+      const wwwPageMatch = url.pathname.match(/^\/page\/([a-z0-9-]+)\/([0-9]+)\/?$/)
+      if (wwwPageMatch && EDITION_IDS.has(wwwPageMatch[1])) {
+        return redirectResponse(`https://${wwwPageMatch[1]}.qurancomplex.ly/page/${Number(wwwPageMatch[2])}`)
+      }
+
+      const seoPath = SEO_ALIASES[url.pathname] ?? url.pathname
+      if (SEO_FILES.has(seoPath) || AI_FILES.has(url.pathname) || isGeneratedSeoFile(seoPath) || url.pathname.startsWith('/images/') || url.pathname.startsWith('/assets/')) {
+        return serveReaderFile(env, url.pathname.startsWith('/images/') ? readerImagePath(url.pathname) : seoPath)
+      }
+
+      if (cleanPath === '/') {
+        return new Response(landingHtml, {
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600',
+            'X-Content-Type-Options': 'nosniff',
+            'X-QC-Router': ROUTER_VERSION,
+          },
+        })
+      }
+
+      return htmlNotFoundResponse()
     }
 
+    // النطاقات الفرعية للإصدارات الـ21
     if (mushaf) {
       // صفحة مستقلة لكل صفحة مصوّرة: عنوان ووصف وصورة OG فريدة لنتائج البحث والصور
       if (pageAlias) return serveReaderFile(env, pageAlias)
 
       const base = new URL(env.READER_BASE || DEFAULT_READER_BASE)
       // حتى على النطاق الفرعي، روابط الصور النصية تُترجم إلى الملف المرقّم على القرص
-  const relativePath = readerImagePath(url.pathname).replace(/^\/+/, '')
+      const relativePath = readerImagePath(url.pathname).replace(/^\/+/, '')
       const target = new URL(relativePath + url.search, base)
 
       // الملفات المجزّأة تُخزَّن طويلاً؛ HTML يُحدَّث دائماً حتى تظهر البنية الجديدة فوراً.
@@ -1196,13 +1360,7 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
     }
 
-    return new Response(landingHtml, {
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600',
-        'X-Content-Type-Options': 'nosniff',
-        'X-QC-Router': ROUTER_VERSION,
-      },
-    })
+    // أي نطاق غير معروف يصل إلى الـ Worker لا يحصل على صفحة هبوط www بكود 200.
+    return plainNotFoundResponse()
   },
 }

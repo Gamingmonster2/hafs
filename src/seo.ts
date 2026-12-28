@@ -16,7 +16,7 @@ const HOSTS: Record<string, string> = {
   warsh: 'warsh.qurancomplex.ly',
   shubah: 'shubah.qurancomplex.ly',
   susi: 'susi.qurancomplex.ly',
-  douri: 'duri.qurancomplex.ly',
+  douri: 'douri.qurancomplex.ly',
   standard1: 'standard1.qurancomplex.ly',
   standard2: 'standard2.qurancomplex.ly',
   big: 'big.qurancomplex.ly',
@@ -125,7 +125,7 @@ export function applyReaderSeo(
     .join('، ')
 
   const descriptiveSrc = imageUrl ? descriptiveImageUrl(imageUrl, mushaf, pageNumber, index) : undefined
-  const ogImage = descriptiveSrc ? absoluteImageUrl(descriptiveSrc, 'qurancomplex.ly') : undefined
+  const ogImage = descriptiveSrc ? absoluteImageUrl(descriptiveSrc, 'www.qurancomplex.ly') : undefined
   // اسم الصورة نصّي يبدأ باسم السورة لا برقم الصفحة، حتى يظهر كاسم لا كرقم في نتائج الصور
   const imageAlt = `${surahLabel || mushaf.shortName} — ${editionLabel(mushaf)} — صفحة ${pageNumber}`
 

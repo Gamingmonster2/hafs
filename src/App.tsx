@@ -30,7 +30,7 @@ function mushafFromHost(): string | null {
     warsh: 'warsh',
     shubah: 'shubah',
     susi: 'susi',
-    duri: 'douri',
+    douri: 'douri',
     standard1: 'standard1',
     standard2: 'standard2',
     big: 'big',

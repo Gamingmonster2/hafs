@@ -1,6 +1,6 @@
 # Known Issues
 
-**Documentation updated:** 2026-12-25
+**Documentation updated:** 2026-12-28
 Every entry states **what is known** and **what is not**. Where a cause could not be verified it says so explicitly — do not invent one.
 
 ---
@@ -11,11 +11,11 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 | --- | --- | --- | --- |
 | 1 | Critical | Automated Worker deploy (`deploy-worker.yml`) fails on every run | Open — cause of failure not verified |
 | 2 | Critical | Cloudflare Pages deploy (`deploy.yml`) has been failing since 2026-11-21 | Open — cause not verified |
-| 3 | High | Live Worker is older than the repository (deployed manually) | Open |
-| 4 | Medium | `duri.qurancomplex.ly` is mapped in code but has no route | Open |
+| 3 | High | Live Worker is deployed manually (automated deploy broken); 6.2 sitemap changes pending deploy | Open |
+| 4 | Medium | `duri.qurancomplex.ly` is mapped in code but has no route | Resolved 2026-12-28 (mapping removed) |
 | 5 | Medium | `origin/main` is 9 commits behind `reader-preview` (default branch) | Open |
 | 6 | Medium | `README.md` documents a feature that does not exist | Open |
-| 7 | Low | `README.md` edition table lists the wrong host for `douri` | Open |
+| 7 | Low | `README.md` edition table lists the wrong host for `douri` | Resolved 2026-12-28 |
 | 8 | Medium | No automated tests and no linter | Open |
 | 9 | Medium | `npm run check:mushaf` fails for all `warsh` URLs | Open — may be transient/external |
 | 10 | Medium | Reader origin redirects to plain HTTP | Open |
@@ -68,32 +68,24 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 
 ---
 
-## 3. High — Live Worker is older than the repository
+## 3. High — Live Worker is deployed manually (automated deploy broken)
 
 **Observed:**
-- The Cloudflare dashboard reported the `aether` deployment as `Dec 22, 2026, 20:44:51 UTC`.
-- The repository has commits after that date (`1eb1327c` and later, including `a7a3b833` and `41d43871`).
-- Verified on 2026-12-25: the live landing page at `https://www.qurancomplex.ly/` did **not** contain the `archive.qurancomplex.ly/mushaf-pdf/` links added by commit `978cd3b0` (2026-12-22 21:18 UTC).
+- On 2026-12-25 a manual `npx wrangler deploy --config wrangler.toml` succeeded (Version ID `79232247-96d2-4ba5-83be-f9aeb037777f`) and brought the live Worker up to date with `worker/index.js` at that time (`6.1-glass-previews`).
+- Automated deployment (#1) is still broken, so any later change to `worker/index.js` or `wrangler.toml` requires another manual deploy.
+- As of 2026-12-28 the repository contains the un-deployed `6.2-per-host-sitemaps` changes (per-host sitemaps and robots, real 404, IndexNow key file, canonical fixes). They are verified locally but **not yet live**.
 
-**Conclusion:** the live Worker is a **manual** deployment predating those commits, while automated deployment is broken (#1).
-
-**Impact:** changes to `worker/index.js` (landing page, routing, SEO injection) are not live until someone deploys manually.
+**Impact:** sitemap/SEO routing changes are not live until both (a) `pages-preview.yml` publishes the new `/sitemaps/*.xml` files to `gh-pages` and (b) the Worker is deployed manually.
 
 **Fix:** repair #1, then deploy once from a trusted checkout: `npx wrangler deploy --config wrangler.toml` (requires explicit authorization — see `AGENTS.md` rule 3).
 
 ---
 
-## 4. Medium — `duri.qurancomplex.ly` is mapped but not routed
+## 4. Resolved — `duri.qurancomplex.ly` was mapped but not routed
 
-**Observed:**
-- `worker/index.js` L174: `ROUTES['duri.qurancomplex.ly'] = 'douri'`
-- `wrangler.toml` has `douri.qurancomplex.ly/*` (L17) but **no** `duri.*` pattern
-- Live check 2026-12-25: `https://duri.qurancomplex.ly/` → HTTP 404, body `Site not found · GitHub Pages` (no `X-QC-Router` header)
-- `/health` still lists `duri.qurancomplex.ly` in its `routes` array, which is misleading
+**Observed (2026-12-25):** `worker/index.js` mapped `duri.qurancomplex.ly → douri`, while `wrangler.toml` only routes `douri.qurancomplex.ly/*`; `https://duri.qurancomplex.ly/` returned 404 and `/health` listed the phantom host.
 
-**Impact:** low (nobody is published on that host) but the diagnostics lie, and a user typing `duri.` gets a 404.
-
-**Fix options:** either add the pattern to `wrangler.toml` (only if `duri.` should really work) or delete line 174 so the code matches the config. Also fix `README.md` (see #7).
+**Resolution (2026-12-28):** the phantom mapping was removed from `worker/index.js`; `ROUTES` now matches the 21 `wrangler.toml` subdomain patterns exactly. `README.md` #7 and `src/App.tsx`/`src/seo.ts`/`scripts/build-seo.mjs` were corrected to `douri`. Legacy `/riwayah/duri` and `/riwayah-duri` on `www` now 301 to `/riwayah/douri`, and no generated sitemap contains `duri.qurancomplex.ly`.
 
 ---
 
@@ -119,11 +111,11 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 
 ---
 
-## 7. Low — Wrong host in the `README.md` edition table
+## 7. Resolved — Wrong host in the `README.md` edition table
 
-**Observed:** `README.md` L35 lists `duri.qurancomplex.ly` for the `douri` edition, while `wrangler.toml` L17 routes `douri.qurancomplex.ly`. The live, working host is `douri.`.
+**Observed:** `README.md` L35 listed `duri.qurancomplex.ly` for the `douri` edition, while `wrangler.toml` routes `douri.qurancomplex.ly`.
 
-**Fix:** correct the table cell to `douri.qurancomplex.ly` (and resolve #4).
+**Resolution (2026-12-28):** corrected to `douri.qurancomplex.ly` together with #4.
 
 ---
 
@@ -151,11 +143,14 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 
 ## 10. Medium — Reader origin redirects to plain HTTP
 
-**Observed:** `https://gamingmonster2.github.io/hafs/` returns `301 → http://ly.id.ly/hafs/` (HTTP, not HTTPS). The Worker fetches `READER_BASE` from this origin.
+**Observed (2026-12-25/28):**
+- `https://gamingmonster2.github.io/hafs/` returns `301 → http://ly.id.ly/hafs/` (HTTP, not HTTPS). The Worker fetches `READER_BASE` from this origin and follows the redirect automatically, so the live reader works.
+- `https://ly.id.ly/hafs/...` also returns `200` directly over HTTPS; `origin/gh-pages` in **this** repository has no `CNAME` file.
+- `ly.id.ly` appears to be a custom domain configured in the GitHub Pages settings of the external repository `Gamingmonster2/hafs` (**not verifiable from this repository's files**, since that repo's settings are outside this checkout).
 
-**Impact:** the reader's content source depends on a redirect to a third-party hostname over an unencrypted connection; availability and integrity of every subdomain depend on it.
+**Impact:** the reader's content source depends on a redirect to a third-party hostname that currently responds over plain HTTP; availability and integrity of every subdomain depend on it.
 
-**Fix options (owner decision):** point `READER_BASE` at a stable HTTPS origin (a working Cloudflare Pages project, or fix the `gh-pages` custom-domain configuration), or remove the `ly.id.ly` redirect.
+**Fix options (owner decision):** point `READER_BASE` at a stable HTTPS origin (a working Cloudflare Pages project, or fix the `gh-pages` custom-domain configuration), or remove the `ly.id.ly` redirect. Do not change `READER_BASE` blindly — verify the new origin serves the full `dist/` tree first.
 
 ---
 
@@ -190,3 +185,5 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 | Date | Issue | Resolution |
 | --- | --- | --- |
 | 2026-12-25 | `worker/index.js` contained literal escape text (`\|\| \x27hafs\x27`) and a UTF-8 BOM, failing every Worker build with `Syntax error "\|"` | Fixed in `41d43871`; verified locally with `npx wrangler deploy --config wrangler.toml --dry-run` (build succeeds) |
+| 2026-12-28 | Mixed-host `sitemap-mushafs.xml` / `sitemap-pages.xml` listed URLs on foreign hosts and `?mushaf=` query strings, 749 dead `duri.qurancomplex.ly` URLs, and cross-host canonicals | Replaced with strictly single-host sitemaps (`/sitemap.xml` + `/robots.txt` per host, `/sitemaps/main.xml` and `/sitemaps/<id>.xml`), canonical `www` for the landing page and `/page/<n>` for editions, retired the two mixed sitemaps; verified locally (56/56 Worker checks + full sitemap audit). **Pending push + manual Worker deploy to go live.** |
+| 2026-12-28 | `www/qurancomplex.ly/juz-29` and `/juz-30` returned 404; bogus `www` paths returned `landingHtml` with HTTP 200 (soft-404) | `/juz-29` → `/juz-tabarak` and `/juz-30` → `/juz-amma` 301 redirects, landing links corrected, and genuine Arabic 404 for unknown `www` paths. **Pending manual Worker deploy.** |

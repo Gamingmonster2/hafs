@@ -1,6 +1,6 @@
 # Deployment
 
-**Documentation updated:** 2026-12-25
+**Documentation updated:** 2026-12-28
 **Read `KNOWN_ISSUES.md` #1–#3 first: automated deployment to Cloudflare is currently broken.**
 
 ---
@@ -105,6 +105,8 @@ curl -s https://hafs.qurancomplex.ly/health          # verify
 
 Local Wrangler in this environment was authenticated (OAuth, `workers_routes` + `workers_scripts` write) for account `a9509f6a5546f386be2fd780ba517efb`. **Confirm this matches the production account before deploying.**
 
+**Order matters for sitemap changes (6.2+):** `pages-preview.yml` must publish the new `dist/sitemaps/*.xml` files to `gh-pages` (which feeds `READER_BASE`) **before** the Worker is deployed, otherwise `/sitemap.xml` on subdomains would return upstream 404. Wait for that Actions run to succeed, then deploy the Worker.
+
 ---
 
 ## 6. Post-deploy verification checklist
@@ -112,7 +114,13 @@ Local Wrangler in this environment was authenticated (OAuth, `workers_routes` + 
 ```bash
 # 1. Which version is live?
 curl -s https://hafs.qurancomplex.ly/health
-#    expect: ok=true, router=6.1-glass-previews, routes length 22
+#    expect: ok=true, router=6.2-per-host-sitemaps, routes length 21
+
+# 1b. Per-host sitemaps and robots (each file must contain only its own host)
+curl -s https://www.qurancomplex.ly/robots.txt
+curl -s https://www.qurancomplex.ly/sitemap.xml
+curl -s https://hafs.qurancomplex.ly/sitemap.xml
+curl -s https://douri.qurancomplex.ly/sitemap.xml
 
 # 2. Did the response come from the Worker?
 curl -sI https://hafs.qurancomplex.ly/ | grep -i x-qc-router
@@ -162,6 +170,13 @@ git status             # confirm no unintended tracked changes under public/
   Requires a valid `CLOUDFLARE_API_TOKEN` with Pages permissions.
 - **Local preview of the built site:** `npm run preview`.
 - **Local preview of the landing page:** open `preview.html` (regenerate with `node scripts/make-preview-html.mjs`).
+- **Re-submit sitemaps to IndexNow engines** (Bing, Naver, Seznam, Yandex; not Google) after the new sitemaps and `/<INDEXNOW_KEY>.txt` are live on all 22 hosts:
+  ```bash
+  npm run indexnow -- --dry-run                    # inspect URLs without sending
+  npm run indexnow -- --host=www.qurancomplex.ly   # test one host
+  npm run indexnow                                 # all 22 hosts
+  ```
+  Google and Bing Webmaster Tools sitemap submission still requires the owner's verified accounts.
 
 ---
 

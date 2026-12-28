@@ -3,16 +3,19 @@
  * تُنتج الملفات داخل public/ فتُنسخ إلى dist/ أثناء البناء.
  * الاستخدام: npm run build:seo (أو npm run build)
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
 const dataDir = join(root, 'src', 'data')
 const publicDir = join(root, 'public')
 const seoDir = join(publicDir, 'seo')
+const sitemapsDir = join(publicDir, 'sitemaps')
 mkdirSync(seoDir, { recursive: true })
+mkdirSync(sitemapsDir, { recursive: true })
 
-const SITE = 'https://qurancomplex.ly'
+// النطاق القانوني للموقع الرئيسي: qurancomplex.ly يُحوَّل بـ 301 إلى www.qurancomplex.ly
+const SITE = 'https://www.qurancomplex.ly'
 const REPO = 'https://github.com/Gamingmonster2/hafs'
 const today = new Date().toISOString().slice(0, 10)
 const SITE_PUBLISHED = '2026-11-18'
@@ -48,7 +51,7 @@ const MUSHAFS = [
   { id: 'warsh', host: 'warsh.qurancomplex.ly', short: 'ورش عن نافع', riwayah: 'ورش عن نافع', kind: 'riwayah', cover: '/images/covers/warsh.webp' },
   { id: 'shubah', host: 'shubah.qurancomplex.ly', short: 'شعبة عن عاصم', riwayah: 'شعبة عن عاصم', kind: 'riwayah', cover: '/images/covers/shubah.webp' },
   { id: 'susi', host: 'susi.qurancomplex.ly', short: 'السوسي عن أبي عمرو', riwayah: 'السوسي عن أبي عمرو', kind: 'riwayah', cover: '/images/covers/susi.webp' },
-  { id: 'douri', host: 'duri.qurancomplex.ly', short: 'الدوري عن أبي عمرو', riwayah: 'الدوري عن أبي عمرو', kind: 'riwayah', cover: '/images/covers/douri.webp' },
+  { id: 'douri', host: 'douri.qurancomplex.ly', short: 'الدوري عن أبي عمرو', riwayah: 'الدوري عن أبي عمرو', kind: 'riwayah', cover: '/images/covers/douri.webp' },
   { id: 'standard1', host: 'standard1.qurancomplex.ly', short: 'المصحف العادي 1', riwayah: 'حفص عن عاصم', covers: 0, kind: 'edition', cover: '/images/covers/standard1.webp' },
   { id: 'standard2', host: 'standard2.qurancomplex.ly', short: 'المصحف العادي 2', riwayah: 'حفص عن عاصم', covers: 0, kind: 'edition', cover: '/images/covers/standard2.webp' },
   { id: 'big', host: 'big.qurancomplex.ly', short: 'المصحف الكبير', riwayah: 'حفص عن عاصم', covers: 0, kind: 'edition', cover: '/images/covers/big.webp' },
@@ -108,12 +111,13 @@ function imageSlug(mushaf, page) {
 }
 
 /** رابط الصورة اسمه نصي (يُعاد توجيهه داخلياً إلى الملف الرقمي بواسطة الـ Worker) */
-const imageForPage = (mushaf, page) => {
+const imageForPageOn = (mushaf, page, origin) => {
   const src = mushaf.pages[page + (mushaf.covers ?? COVERS) - 1]
   if (!src) return undefined
   if (!src.startsWith('/')) return src // روابط Blogger للروايات
-  return `${SITE}/images/${mushaf.id}/${imageSlug(mushaf, page)}.webp`
+  return `${origin}/images/${mushaf.id}/${imageSlug(mushaf, page)}.webp`
 }
+const imageForPage = (mushaf, page) => imageForPageOn(mushaf, page, SITE)
 
 function juzRange(mushaf, number) {
   const start = mushaf.index.juz[number - 1].page
@@ -173,27 +177,21 @@ function urlset(entries, withImages = false) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${ns}>\n${entries.join('\n')}\n</urlset>\n`
 }
 
-/* ---------- خريطة الصفحات ---------- */
-const pageEntries = [
+/* ---------- خريطة صفحات النطاق الرئيسي (www) فقط ---------- */
+// كل رابط canonical هنا يرجع 200 مباشرة ويشير canonical إلى نفسه على www.qurancomplex.ly
+const mainEntries = [
   urlEntry(`${SITE}/`, { priority: '1.0', changefreq: 'daily' }),
   urlEntry(`${SITE}/juz`, { priority: '0.9' }),
   urlEntry(`${SITE}/riwayat`, { priority: '0.9' }),
 ]
 
 for (let number = 1; number <= 30; number++) {
-  pageEntries.push(urlEntry(`${SITE}${juzPath(number)}`, { priority: '0.8' }))
+  mainEntries.push(urlEntry(`${SITE}${juzPath(number)}`, { priority: '0.8' }))
 }
 for (const mushaf of data) {
-  pageEntries.push(urlEntry(`${SITE}/riwayah/${mushaf.id}`, { priority: '0.8' }))
-  pageEntries.push(urlEntry(`https://${mushaf.host}/`, { priority: '0.9', changefreq: 'daily' }))
-  for (const juz of mushaf.index.juz) {
-    pageEntries.push(urlEntry(readerUrl(mushaf, juz.page), { priority: '0.7', changefreq: 'monthly' }))
-  }
-  for (const surah of mushaf.index.surahs) {
-    pageEntries.push(urlEntry(readerUrl(mushaf, surah.page), { priority: '0.6', changefreq: 'monthly' }))
-  }
+  mainEntries.push(urlEntry(`${SITE}/riwayah/${mushaf.id}`, { priority: '0.8' }))
 }
-writeFileSync(join(publicDir, 'sitemap-mushafs.xml'), urlset(pageEntries), 'utf8')
+writeFileSync(join(sitemapsDir, 'main.xml'), urlset(mainEntries), 'utf8')
 
 /* ---------- خرائط الصور ---------- */
 function imagesForJuz(number) {
@@ -266,8 +264,12 @@ function pageSeo(mushaf, page) {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${xml(title)}</title><meta name="description" content="${xml(description)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="${pageUrl}"><meta property="og:title" content="${xml(title)}"><meta property="og:description" content="${xml(description)}"><meta property="og:type" content="article"><meta property="og:url" content="${pageUrl}"><meta property="og:image" content="${xml(image)}"><meta property="og:image:alt" content="${xml(caption)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${xml(image)}"><meta name="twitter:image:alt" content="${xml(caption)}"><style>${pageStyles}</style><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><main class="wrap">${body}<footer><a href="${SITE}/">الرئيسية</a> · <a href="${SITE}/riwayat">كل المصاحف</a></footer></main></body></html>`
 }
 
-const pageEntriesForSitemap = []
+// لكل نطاق فرعي خريطة مستقلة لا تحتوي إلا على روابط ذلك النطاق (self-canonical على /page/<n>)
+const pageUrlsByHost = []
 for (const mushaf of data) {
+  const hostOrigin = `https://${mushaf.host}`
+  const editionEntries = [urlEntry(`${hostOrigin}/`, { priority: '1.0', changefreq: 'daily' })]
+  const surahStartPages = new Set(mushaf.index.surahs.map((item) => item.page))
   const pageDir = join(seoDir, 'pages', mushaf.id)
   mkdirSync(pageDir, { recursive: true })
   for (let page = 1; page <= pageCount(mushaf); page++) {
@@ -278,23 +280,30 @@ for (const mushaf of data) {
     const enName = englishSurah(surah)
     const label = `${surah.name}${enName ? ` (${enName})` : ''}`
     const editionEn = EDITION_EN[mushaf.id] ?? 'Quran Complex'
-    pageEntriesForSitemap.push(urlEntry(`https://${mushaf.host}/page/${page}`, {
-      priority: '0.6',
+    const imageLoc = imageForPageOn(mushaf, page, hostOrigin)
+    editionEntries.push(urlEntry(`${hostOrigin}/page/${page}`, {
+      priority: surahStartPages.has(page) ? '0.8' : '0.6',
       changefreq: 'monthly',
-      images: [{
-        loc: imageForPage(mushaf, page),
+      images: imageLoc ? [{
+        loc: imageLoc,
         title: `${label} — ${editionEn} — page ${page}`,
         caption: `Surah ${enName}, ${editionEn}, page ${page}, juz ${juz.number}. ${label} — صورة مصوّرة للقراءة والمشاركة.`,
-      }],
+      }] : [],
     }))
   }
+  writeFileSync(join(sitemapsDir, `${mushaf.id}.xml`), urlset(editionEntries, true), 'utf8')
+  pageUrlsByHost.push(editionEntries.length)
 }
-writeFileSync(join(publicDir, 'sitemap-pages.xml'), urlset(pageEntriesForSitemap, true), 'utf8')
+const totalEditionUrls = pageUrlsByHost.reduce((sum, count) => sum + count, 0)
 
-/* ---------- فهرس الخرائط ---------- */
+// إزالة الخرائط القديمة المختلطة للنطاقات حتى لا تُنسخ إلى dist/ أو gh-pages
+for (const legacyFile of ['sitemap-mushafs.xml', 'sitemap-pages.xml']) {
+  rmSync(join(publicDir, legacyFile), { force: true })
+}
+
+/* ---------- فهرس خرائط النطاق الرئيسي (يشير فقط إلى ملفات على نفس النطاق www) ---------- */
 const sitemapFiles = [
-  'sitemap-mushafs.xml',
-  'sitemap-pages.xml',
+  'sitemaps/main.xml',
   'sitemap-images.xml',
   'sitemap-images-amma.xml',
   'sitemap-images-tabarak.xml',
@@ -895,4 +904,4 @@ writeFileSync(join(seoDir, 'juz.html'), juzHubPage(), 'utf8')
 writeFileSync(join(seoDir, 'riwayat.html'), riwayatHubPage(), 'utf8')
 
 const imageTotal = allImageEntries.reduce((sum, entry) => sum + (entry.match(/<image:image>/g) || []).length, 0)
-console.log(`تم توليد: ${pageEntries.length} رابطاً، ${pageEntriesForSitemap.length} صفحة مصوّرة مستقلة، ${imageTotal + pageEntriesForSitemap.length} صورة، 30 جزءاً، ${data.length} مصحفاً وترجمة، وصفحتا فهرس.`)
+console.log(`تم توليد: خريطة www بعدد ${mainEntries.length} رابطاً (+3 خرائط صور)، ${data.length} خريطة فرعية بعدد ${totalEditionUrls} رابطاً (كل منها على نطاقها فقط)، ${imageTotal + totalEditionUrls} مدخل صورة، وصفحتي فهرس.`)

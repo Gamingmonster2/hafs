@@ -17,7 +17,8 @@
     "import:pdfquran": "python scripts/import-pdfquran.py",
     "import:translations": "python scripts/import-translations.py",
     "import:covers": "python scripts/import-covers.py",
-    "build:index": "node scripts/build-index.mjs"
+    "build:index": "node scripts/build-index.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

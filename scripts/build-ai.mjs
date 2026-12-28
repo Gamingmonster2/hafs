@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url'
 const root = dirname(fileURLToPath(import.meta.url)) + '/..'
 const dataDir = join(root, 'src', 'data')
 const publicDir = join(root, 'public')
-const SITE = 'https://qurancomplex.ly'
+const SITE = 'https://www.qurancomplex.ly'
 const today = new Date().toISOString().slice(0, 10)
 const RIWAYAH_IDS = new Set(['hafs', 'qaloon', 'warsh', 'shubah', 'susi', 'douri'])
 
@@ -83,7 +83,7 @@ const editions = EDITIONS.map(([id, title, titleEn, kind]) => {
     cover: `${SITE}/images/covers/${id}.webp`,
     preview: `${SITE}/images/previews/${id}.webp`,
     pageCount: pages.length,
-    firstPage: `${SITE}/page/${id}/1`,
+    firstPage: `https://${id}.qurancomplex.ly/page/1`,
     juzApproximate: Boolean(index.juzApproximate),
     pageUrl: (n) => `https://${id}.qurancomplex.ly/page/${n}`,
     imageUrl: (n) => {
@@ -126,7 +126,7 @@ write('ai/surahs.json', {
     nameEn: SURAH_NAMES_EN[s.number] ?? '',
     hafsStartPage: s.page,
     hafsEndPage: s.endPage,
-    firstPageUrl: `${SITE}/page/hafs/${s.page}`,
+    firstPageUrl: `https://hafs.qurancomplex.ly/page/${s.page}`,
   })),
 })
 
@@ -168,7 +168,7 @@ write('ai/juz.json', {
     nameAr: JUZ_NAMES[String(j.number)] ?? '',
     startPage: j.page,
     endPage: j.endPage,
-    url: `${SITE}/juz-${j.number}`,
+    url: `${SITE}${j.number === 30 ? '/juz-amma' : j.number === 29 ? '/juz-tabarak' : `/juz-${j.number}`}`,
   })),
 })
 
@@ -180,10 +180,10 @@ const llms = `# Quran Complex — qurancomplex.ly
 This site is built for agents. All data below is public, stable and machine-readable. Prefer the JSON endpoints over crawling HTML pages.
 
 ## Machine-readable data (start here)
-- [Editions catalog](https://qurancomplex.ly/ai/editions.json): all 21 editions, hosts, page counts, covers, example page/image.
-- [Surahs](https://qurancomplex.ly/ai/surahs.json): 114 surahs with Arabic + English names (e.g. Al-'Ankabut — The Spider) and Hafs start pages.
-- [Pages by edition](https://qurancomplex.ly/ai/pages.json): for every edition, each surah's page range plus canonical page URL and direct full-size image URL.
-- [Juz ranges](https://qurancomplex.ly/ai/juz.json): 30 juz with page ranges.
+- [Editions catalog](https://www.qurancomplex.ly/ai/editions.json): all 21 editions, hosts, page counts, covers, example page/image.
+- [Surahs](https://www.qurancomplex.ly/ai/surahs.json): 114 surahs with Arabic + English names (e.g. Al-'Ankabut — The Spider) and Hafs start pages.
+- [Pages by edition](https://www.qurancomplex.ly/ai/pages.json): for every edition, each surah's page range plus canonical page URL and direct full-size image URL.
+- [Juz ranges](https://www.qurancomplex.ly/ai/juz.json): 30 juz with page ranges.
 
 ## How to answer common questions
 - "Which page is surah Al-Kahf in the English translation?" → fetch /ai/pages.json, editions.english.surahs[17] (surah number 18).
@@ -192,10 +192,10 @@ This site is built for agents. All data below is public, stable and machine-read
 - Any page URL also accepts ?format=json for a compact JSON object with title, surah, juz, image URL and neighbor pages.
 
 ## Human-facing indexes
-- Home: https://qurancomplex.ly/
-- All editions: https://qurancomplex.ly/riwayat
-- Juz index: https://qurancomplex.ly/juz
-- Sitemaps: https://qurancomplex.ly/sitemap.xml (includes sitemap-pages.xml with all 18,847 pages and image tags)
+- Home: https://www.qurancomplex.ly/
+- All editions: https://www.qurancomplex.ly/riwayat
+- Juz index: https://www.qurancomplex.ly/juz
+- Sitemaps (each strictly single-host): https://www.qurancomplex.ly/sitemap.xml indexes the www page sitemap (/sitemaps/main.xml) and image sitemaps. Every edition subdomain serves its own sitemap of its canonical /page/<n> URLs at https://<edition>.qurancomplex.ly/sitemap.xml (e.g. https://hafs.qurancomplex.ly/sitemap.xml, https://english.qurancomplex.ly/sitemap.xml), listed in each host's /robots.txt.
 
 ## Archive & long-term preservation
 - Source code: https://github.com/Gamingmonster2/hafs (MIT license, see /LICENSE on the repository).

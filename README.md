@@ -32,7 +32,7 @@
 | `warsh` | مصحف المدينة — ورش عن نافع | رواية | `warsh.qurancomplex.ly` | 604 |
 | `shubah` | مصحف المدينة — شعبة عن عاصم | رواية | `shubah.qurancomplex.ly` | 604 |
 | `susi` | مصحف المدينة — السوسي عن أبي عمرو | رواية | `susi.qurancomplex.ly` | 604 |
-| `douri` | مصحف المدينة — الدوري عن أبي عمرو | رواية | `duri.qurancomplex.ly` | 604 |
+| `douri` | مصحف المدينة — الدوري عن أبي عمرو | رواية | `douri.qurancomplex.ly` | 604 |
 | `standard1` | المصحف العادي 1 | إصدار عربي | `standard1.qurancomplex.ly` | 604 |
 | `standard2` | المصحف العادي 2 | إصدار عربي | `standard2.qurancomplex.ly` | 604 |
 | `big` | المصحف الكبير | إصدار عربي | `big.qurancomplex.ly` | 604 |

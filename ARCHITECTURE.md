@@ -55,15 +55,18 @@ It is published in **two** places:
 
 ### 2.2 The Worker front door (`aether`)
 
-Plain JavaScript (`worker/index.js`, 1,208 lines, no framework). It does five jobs, in this order, inside `fetch`:
+Plain JavaScript (`worker/index.js`, 1,366 lines, no framework). It does these jobs, in this order, inside `fetch`:
 
 | # | Condition | Behaviour | Lines |
 | --- | --- | --- | --- |
-| 1 | path starts with `/api/` | delegate to `worker/telegram.js` | 1126–1128 |
-| 2 | path is `/health` | JSON diagnostics (`ok`, `host`, `router`, `readerBase`, `routes`) | 1130–1138 |
-| 3 | main domain + known static file | serve SEO / AI / robots / sitemaps / images from the reader build | 1149–1153 |
-| 4 | edition subdomain | proxy from `env.READER_BASE`, localise `<title>`/meta per edition, cache | 1155–1197 |
-| 5 | anything else | return the embedded landing page `landingHtml` | 1199–1206 |
+| 1 | path starts with `/api/` | delegate to `worker/telegram.js` | 1234–1236 |
+| 2 | path is `/health` | JSON diagnostics (`ok`, `host`, `router`, `readerBase`, `routes`) | 1238–1246 |
+| 3 | `/<INDEXNOW_KEY>.txt` | serve the public IndexNow verification key on all 22 hosts | 1251–1261 |
+| 4 | `/robots.txt`, `/sitemap.xml` | per-host `robots.txt` and strictly same-host sitemap; retire legacy mixed sitemaps | 1264–1277 |
+| 5 | `?format=json` | compact page JSON from `ai/pages.json` | 1280–1283 |
+| 6 | `www` + known static file or `/` | serve SEO / AI / images from the reader build, or the embedded `landingHtml`; 301 legacy paths and `/page/<id>/<n>`; Arabic 404 otherwise | 1287–1315 |
+| 7 | edition subdomain | serve per-page SEO or proxy from `env.READER_BASE`, localise `<title>`/meta per edition, cache | 1319–1361 |
+| 8 | anything else | plain-text 404 (never serve `landingHtml` on an unrouted host) | 1364 |
 
 Additional features reachable through the query string:
 
@@ -81,7 +84,10 @@ Additional features reachable through the query string:
 ```
 qurancomplex.ly  ──301 (zone rule, outside this repo)──►  www.qurancomplex.ly
 www.qurancomplex.ly/riwayat ──► Worker ──► isGeneratedSeoFile()? ──► serve generated SEO HTML
-www.qurancomplex.ly/anything-else ──► Worker ──► landingHtml (Cache-Control: public, max-age=3600)
+www.qurancomplex.ly/robots.txt ──► Worker ──► robots.txt with Sitemap: https://www.qurancomplex.ly/sitemap.xml
+www.qurancomplex.ly/sitemap.xml ──► Worker ──► serveReaderFile('/sitemap.xml') (sitemapindex, www-only children)
+www.qurancomplex.ly/ ──► Worker ──► landingHtml (self-canonical https://www.qurancomplex.ly/)
+www.qurancomplex.ly/anything-else ──► Worker ──► Arabic 404 page (HTTP 404, no soft-404)
 ```
 
 The apex 301 is **not** in this repository; `wrangler.toml` L8 documents it as an external configuration. Verified live: `https://qurancomplex.ly/robots.txt` → `301` → `https://www.qurancomplex.ly/robots.txt`.
@@ -165,15 +171,16 @@ Writes into `public/`:
 
 | Output | Tracked in git? |
 | --- | --- |
-| `robots.txt`, 5 sitemap XML files, `sitemap.xml` index | yes |
-| `seo/juz.html`, `seo/juz-1..30.html`, `seo/riwayah-<id>.html`, `seo/riwayat.html` (53 pages) | yes |
-| `seo/pages/<id>/<n>.html` — 18,847 pages | **no** (`.gitignore` L12–14) — regenerated every build |
+| `robots.txt`, `sitemap.xml` (www index), `sitemap-images*.xml` (3) | yes |
+| `sitemaps/main.xml` (54 `www` canonical URLs), `sitemaps/<id>.xml` (21 per-edition `<urlset>` files with same-host `/` + `/page/<n>` URLs and image tags) | **no** (`.gitignore` L13) — regenerated every build and published to `gh-pages` via `pages-preview.yml` |
+| `seo/juz.html`, `seo/juz-1..28.html`, `seo/juz-tabarak.html`, `seo/juz-amma.html`, `seo/riwayah-<id>.html`, `seo/riwayat.html` (53 pages) | yes |
+| `seo/pages/<id>/<n>.html` — 18,847 pages | **no** (`.gitignore` L12) — regenerated every build |
 
-The Worker rewrites friendly URLs (`/juz-5`, `/riwayah-hafs`, `/page/1`) onto these files through `SEO_ALIASES` (L126–144) and `pageSeoAlias()` (L149–157).
+The Worker rewrites friendly URLs (`/juz-5`, `/riwayah-hafs`, `/page/1`) onto these files through `SEO_ALIASES` (L128–143), `LEGACY_MAIN_REDIRECTS` (L145–154), and `pageSeoAlias()` (L163–171). `/juz-29` and `/juz-30` 301 to `/juz-tabarak` and `/juz-amma` (their SEO files are `juz-tabarak.html` and `juz-amma.html`, not `juz-29.html`/`juz-30.html`). Each host's `/sitemap.xml` and `/robots.txt` are handled directly in the Worker (L1264–1269), so Googlebot and Bingbot discover the host's own sitemap without an account. `scripts/submit-indexnow.mjs` (`npm run indexnow`) submits same-host canonical URLs from the live sitemaps to IndexNow after verifying `/<INDEXNOW_KEY>.txt` on each host.
 
 ### 5.2 AI layer — `scripts/build-ai.mjs` (222 lines)
 
-Writes `public/llms.txt`, `public/llms-full.txt`, and `public/ai/{editions,surahs,pages,juz}.json`. The Worker serves them on the main domain (`AI_FILES`, L97–123) and reuses `ai/pages.json` to answer `?format=json`.
+Writes `public/llms.txt`, `public/llms-full.txt`, and `public/ai/{editions,surahs,pages,juz}.json`. The Worker serves them on the main domain (`AI_FILES`, L118–126) and reuses `ai/pages.json` to answer `?format=json`.
 
 ### 5.3 Preview generator — `scripts/make-preview-html.mjs`
 
