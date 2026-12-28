@@ -11,4 +11,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://qurancomplex.ly/sitemap.xml
+Sitemap: https://www.qurancomplex.ly/sitemap.xml

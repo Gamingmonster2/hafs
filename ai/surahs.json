@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-28",
   "note": "Page numbers are from the Hafs riwayah with 604 numbered Quran pages; other editions have their own page numbers in ai/pages.json.",
   "surahs": [
     {
@@ -8,7 +8,7 @@
       "nameEn": "Al-Fatihah — The Opening",
       "hafsStartPage": 1,
       "hafsEndPage": 1,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/1"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/1"
     },
     {
       "number": 2,
@@ -16,7 +16,7 @@
       "nameEn": "Al-Baqarah — The Cow",
       "hafsStartPage": 2,
       "hafsEndPage": 49,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/2"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/2"
     },
     {
       "number": 3,
@@ -24,7 +24,7 @@
       "nameEn": "Ali-Imran — The Family of Imran",
       "hafsStartPage": 50,
       "hafsEndPage": 76,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/50"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/50"
     },
     {
       "number": 4,
@@ -32,7 +32,7 @@
       "nameEn": "An-Nisa — The Women",
       "hafsStartPage": 77,
       "hafsEndPage": 106,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/77"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/77"
     },
     {
       "number": 5,
@@ -40,7 +40,7 @@
       "nameEn": "Al-Ma'idah — The Table Spread",
       "hafsStartPage": 106,
       "hafsEndPage": 127,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/106"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/106"
     },
     {
       "number": 6,
@@ -48,7 +48,7 @@
       "nameEn": "Al-An'am — The Cattle",
       "hafsStartPage": 128,
       "hafsEndPage": 150,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/128"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/128"
     },
     {
       "number": 7,
@@ -56,7 +56,7 @@
       "nameEn": "Al-A'raf — The Heights",
       "hafsStartPage": 151,
       "hafsEndPage": 176,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/151"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/151"
     },
     {
       "number": 8,
@@ -64,7 +64,7 @@
       "nameEn": "Al-Anfal — The Spoils of War",
       "hafsStartPage": 177,
       "hafsEndPage": 186,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/177"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/177"
     },
     {
       "number": 9,
@@ -72,7 +72,7 @@
       "nameEn": "At-Tawbah — The Repentance",
       "hafsStartPage": 187,
       "hafsEndPage": 207,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/187"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/187"
     },
     {
       "number": 10,
@@ -80,7 +80,7 @@
       "nameEn": "Yunus — Jonah",
       "hafsStartPage": 208,
       "hafsEndPage": 221,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/208"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/208"
     },
     {
       "number": 11,
@@ -88,7 +88,7 @@
       "nameEn": "Hud — Hud",
       "hafsStartPage": 221,
       "hafsEndPage": 235,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/221"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/221"
     },
     {
       "number": 12,
@@ -96,7 +96,7 @@
       "nameEn": "Yusuf — Joseph",
       "hafsStartPage": 235,
       "hafsEndPage": 248,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/235"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/235"
     },
     {
       "number": 13,
@@ -104,7 +104,7 @@
       "nameEn": "Ar-Ra'd — The Thunder",
       "hafsStartPage": 249,
       "hafsEndPage": 255,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/249"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/249"
     },
     {
       "number": 14,
@@ -112,7 +112,7 @@
       "nameEn": "Ibrahim — Abraham",
       "hafsStartPage": 255,
       "hafsEndPage": 261,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/255"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/255"
     },
     {
       "number": 15,
@@ -120,7 +120,7 @@
       "nameEn": "Al-Hijr — The Rocky Tract",
       "hafsStartPage": 262,
       "hafsEndPage": 267,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/262"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/262"
     },
     {
       "number": 16,
@@ -128,7 +128,7 @@
       "nameEn": "An-Nahl — The Bee",
       "hafsStartPage": 267,
       "hafsEndPage": 281,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/267"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/267"
     },
     {
       "number": 17,
@@ -136,7 +136,7 @@
       "nameEn": "Al-Isra — The Night Journey",
       "hafsStartPage": 282,
       "hafsEndPage": 293,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/282"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/282"
     },
     {
       "number": 18,
@@ -144,7 +144,7 @@
       "nameEn": "Al-Kahf — The Cave",
       "hafsStartPage": 293,
       "hafsEndPage": 304,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/293"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/293"
     },
     {
       "number": 19,
@@ -152,7 +152,7 @@
       "nameEn": "Maryam — Mary",
       "hafsStartPage": 305,
       "hafsEndPage": 312,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/305"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/305"
     },
     {
       "number": 20,
@@ -160,7 +160,7 @@
       "nameEn": "Ta-Ha — Ta-Ha",
       "hafsStartPage": 312,
       "hafsEndPage": 321,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/312"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/312"
     },
     {
       "number": 21,
@@ -168,7 +168,7 @@
       "nameEn": "Al-Anbiya — The Prophets",
       "hafsStartPage": 322,
       "hafsEndPage": 331,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/322"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/322"
     },
     {
       "number": 22,
@@ -176,7 +176,7 @@
       "nameEn": "Al-Hajj — The Pilgrimage",
       "hafsStartPage": 332,
       "hafsEndPage": 341,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/332"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/332"
     },
     {
       "number": 23,
@@ -184,7 +184,7 @@
       "nameEn": "Al-Mu'minun — The Believers",
       "hafsStartPage": 342,
       "hafsEndPage": 349,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/342"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/342"
     },
     {
       "number": 24,
@@ -192,7 +192,7 @@
       "nameEn": "An-Nur — The Light",
       "hafsStartPage": 350,
       "hafsEndPage": 359,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/350"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/350"
     },
     {
       "number": 25,
@@ -200,7 +200,7 @@
       "nameEn": "Al-Furqan — The Criterion",
       "hafsStartPage": 359,
       "hafsEndPage": 366,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/359"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/359"
     },
     {
       "number": 26,
@@ -208,7 +208,7 @@
       "nameEn": "Ash-Shu'ara — The Poets",
       "hafsStartPage": 367,
       "hafsEndPage": 376,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/367"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/367"
     },
     {
       "number": 27,
@@ -216,7 +216,7 @@
       "nameEn": "An-Naml — The Ant",
       "hafsStartPage": 377,
       "hafsEndPage": 385,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/377"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/377"
     },
     {
       "number": 28,
@@ -224,7 +224,7 @@
       "nameEn": "Al-Qasas — The Stories",
       "hafsStartPage": 385,
       "hafsEndPage": 396,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/385"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/385"
     },
     {
       "number": 29,
@@ -232,7 +232,7 @@
       "nameEn": "Al-'Ankabut — The Spider",
       "hafsStartPage": 396,
       "hafsEndPage": 404,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/396"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/396"
     },
     {
       "number": 30,
@@ -240,7 +240,7 @@
       "nameEn": "Ar-Rum — The Romans",
       "hafsStartPage": 404,
       "hafsEndPage": 410,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/404"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/404"
     },
     {
       "number": 31,
@@ -248,7 +248,7 @@
       "nameEn": "Luqman — Luqman",
       "hafsStartPage": 411,
       "hafsEndPage": 414,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/411"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/411"
     },
     {
       "number": 32,
@@ -256,7 +256,7 @@
       "nameEn": "As-Sajdah — The Prostration",
       "hafsStartPage": 415,
       "hafsEndPage": 417,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/415"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/415"
     },
     {
       "number": 33,
@@ -264,7 +264,7 @@
       "nameEn": "Al-Ahzab — The Combined Forces",
       "hafsStartPage": 418,
       "hafsEndPage": 427,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/418"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/418"
     },
     {
       "number": 34,
@@ -272,7 +272,7 @@
       "nameEn": "Saba — Sheba",
       "hafsStartPage": 428,
       "hafsEndPage": 434,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/428"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/428"
     },
     {
       "number": 35,
@@ -280,7 +280,7 @@
       "nameEn": "Fatir — The Originator",
       "hafsStartPage": 434,
       "hafsEndPage": 440,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/434"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/434"
     },
     {
       "number": 36,
@@ -288,7 +288,7 @@
       "nameEn": "Ya-Sin — Ya-Sin",
       "hafsStartPage": 440,
       "hafsEndPage": 445,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/440"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/440"
     },
     {
       "number": 37,
@@ -296,7 +296,7 @@
       "nameEn": "As-Saffat — Those Who Set The Ranks",
       "hafsStartPage": 446,
       "hafsEndPage": 452,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/446"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/446"
     },
     {
       "number": 38,
@@ -304,7 +304,7 @@
       "nameEn": "Sad — The Letter Saad",
       "hafsStartPage": 453,
       "hafsEndPage": 458,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/453"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/453"
     },
     {
       "number": 39,
@@ -312,7 +312,7 @@
       "nameEn": "Az-Zumar — The Troops",
       "hafsStartPage": 458,
       "hafsEndPage": 467,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/458"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/458"
     },
     {
       "number": 40,
@@ -320,7 +320,7 @@
       "nameEn": "Ghafir — The Forgiving",
       "hafsStartPage": 467,
       "hafsEndPage": 476,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/467"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/467"
     },
     {
       "number": 41,
@@ -328,7 +328,7 @@
       "nameEn": "Fussilat — Explained in Detail",
       "hafsStartPage": 477,
       "hafsEndPage": 482,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/477"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/477"
     },
     {
       "number": 42,
@@ -336,7 +336,7 @@
       "nameEn": "Ash-Shura — The Consultation",
       "hafsStartPage": 483,
       "hafsEndPage": 489,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/483"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/483"
     },
     {
       "number": 43,
@@ -344,7 +344,7 @@
       "nameEn": "Az-Zukhruf — The Ornaments of Gold",
       "hafsStartPage": 489,
       "hafsEndPage": 495,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/489"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/489"
     },
     {
       "number": 44,
@@ -352,7 +352,7 @@
       "nameEn": "Ad-Dukhan — The Smoke",
       "hafsStartPage": 496,
       "hafsEndPage": 498,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/496"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/496"
     },
     {
       "number": 45,
@@ -360,7 +360,7 @@
       "nameEn": "Al-Jathiyah — The Crouching",
       "hafsStartPage": 499,
       "hafsEndPage": 502,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/499"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/499"
     },
     {
       "number": 46,
@@ -368,7 +368,7 @@
       "nameEn": "Al-Ahqaf — The Wind-Curved Sandhills",
       "hafsStartPage": 502,
       "hafsEndPage": 506,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/502"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/502"
     },
     {
       "number": 47,
@@ -376,7 +376,7 @@
       "nameEn": "Muhammad — Muhammad",
       "hafsStartPage": 507,
       "hafsEndPage": 510,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/507"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/507"
     },
     {
       "number": 48,
@@ -384,7 +384,7 @@
       "nameEn": "Al-Fath — The Victory",
       "hafsStartPage": 511,
       "hafsEndPage": 515,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/511"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/511"
     },
     {
       "number": 49,
@@ -392,7 +392,7 @@
       "nameEn": "Al-Hujurat — The Rooms",
       "hafsStartPage": 515,
       "hafsEndPage": 517,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/515"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/515"
     },
     {
       "number": 50,
@@ -400,7 +400,7 @@
       "nameEn": "Qaf — The Letter Qaf",
       "hafsStartPage": 518,
       "hafsEndPage": 520,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/518"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/518"
     },
     {
       "number": 51,
@@ -408,7 +408,7 @@
       "nameEn": "Adh-Dhariyat — The Winnowing Winds",
       "hafsStartPage": 520,
       "hafsEndPage": 523,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/520"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/520"
     },
     {
       "number": 52,
@@ -416,7 +416,7 @@
       "nameEn": "At-Tur — The Mount",
       "hafsStartPage": 523,
       "hafsEndPage": 525,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/523"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/523"
     },
     {
       "number": 53,
@@ -424,7 +424,7 @@
       "nameEn": "An-Najm — The Star",
       "hafsStartPage": 526,
       "hafsEndPage": 528,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/526"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/526"
     },
     {
       "number": 54,
@@ -432,7 +432,7 @@
       "nameEn": "Al-Qamar — The Moon",
       "hafsStartPage": 528,
       "hafsEndPage": 531,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/528"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/528"
     },
     {
       "number": 55,
@@ -440,7 +440,7 @@
       "nameEn": "Ar-Rahman — The Beneficent",
       "hafsStartPage": 531,
       "hafsEndPage": 534,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/531"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/531"
     },
     {
       "number": 56,
@@ -448,7 +448,7 @@
       "nameEn": "Al-Waqi'ah — The Event",
       "hafsStartPage": 534,
       "hafsEndPage": 537,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/534"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/534"
     },
     {
       "number": 57,
@@ -456,7 +456,7 @@
       "nameEn": "Al-Hadid — The Iron",
       "hafsStartPage": 537,
       "hafsEndPage": 541,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/537"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/537"
     },
     {
       "number": 58,
@@ -464,7 +464,7 @@
       "nameEn": "Al-Mujadila — The Pleading Woman",
       "hafsStartPage": 542,
       "hafsEndPage": 545,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/542"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/542"
     },
     {
       "number": 59,
@@ -472,7 +472,7 @@
       "nameEn": "Al-Hashr — The Exile",
       "hafsStartPage": 545,
       "hafsEndPage": 548,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/545"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/545"
     },
     {
       "number": 60,
@@ -480,7 +480,7 @@
       "nameEn": "Al-Mumtahanah — She That Is To Be Examined",
       "hafsStartPage": 549,
       "hafsEndPage": 551,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/549"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/549"
     },
     {
       "number": 61,
@@ -488,7 +488,7 @@
       "nameEn": "As-Saff — The Ranks",
       "hafsStartPage": 551,
       "hafsEndPage": 552,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/551"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/551"
     },
     {
       "number": 62,
@@ -496,7 +496,7 @@
       "nameEn": "Al-Jumu'ah — The Congregation",
       "hafsStartPage": 553,
       "hafsEndPage": 554,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/553"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/553"
     },
     {
       "number": 63,
@@ -504,7 +504,7 @@
       "nameEn": "Al-Munafiqun — The Hypocrites",
       "hafsStartPage": 554,
       "hafsEndPage": 555,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/554"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/554"
     },
     {
       "number": 64,
@@ -512,7 +512,7 @@
       "nameEn": "At-Taghabun — The Day of Mutual Loss and Gain",
       "hafsStartPage": 556,
       "hafsEndPage": 557,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/556"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/556"
     },
     {
       "number": 65,
@@ -520,7 +520,7 @@
       "nameEn": "At-Talaq — The Divorce",
       "hafsStartPage": 558,
       "hafsEndPage": 559,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/558"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/558"
     },
     {
       "number": 66,
@@ -528,7 +528,7 @@
       "nameEn": "At-Tahrim — The Prohibition",
       "hafsStartPage": 560,
       "hafsEndPage": 561,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/560"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/560"
     },
     {
       "number": 67,
@@ -536,7 +536,7 @@
       "nameEn": "Al-Mulk — The Dominion",
       "hafsStartPage": 562,
       "hafsEndPage": 564,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/562"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/562"
     },
     {
       "number": 68,
@@ -544,7 +544,7 @@
       "nameEn": "Al-Qalam — The Pen",
       "hafsStartPage": 564,
       "hafsEndPage": 566,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/564"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/564"
     },
     {
       "number": 69,
@@ -552,7 +552,7 @@
       "nameEn": "Al-Haqqah — The Inevitable",
       "hafsStartPage": 566,
       "hafsEndPage": 568,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/566"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/566"
     },
     {
       "number": 70,
@@ -560,7 +560,7 @@
       "nameEn": "Al-Ma'arij — The Ways of Ascent",
       "hafsStartPage": 568,
       "hafsEndPage": 570,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/568"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/568"
     },
     {
       "number": 71,
@@ -568,7 +568,7 @@
       "nameEn": "Nuh — Noah",
       "hafsStartPage": 570,
       "hafsEndPage": 571,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/570"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/570"
     },
     {
       "number": 72,
@@ -576,7 +576,7 @@
       "nameEn": "Al-Jinn — The Spirits",
       "hafsStartPage": 572,
       "hafsEndPage": 573,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/572"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/572"
     },
     {
       "number": 73,
@@ -584,7 +584,7 @@
       "nameEn": "Al-Muzzammil — The One Wrapped In Garments",
       "hafsStartPage": 574,
       "hafsEndPage": 575,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/574"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/574"
     },
     {
       "number": 74,
@@ -592,7 +592,7 @@
       "nameEn": "Al-Muddaththir — The One Wrapped In a Cloak",
       "hafsStartPage": 575,
       "hafsEndPage": 577,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/575"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/575"
     },
     {
       "number": 75,
@@ -600,7 +600,7 @@
       "nameEn": "Al-Qiyamah — The Resurrection",
       "hafsStartPage": 577,
       "hafsEndPage": 578,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/577"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/577"
     },
     {
       "number": 76,
@@ -608,7 +608,7 @@
       "nameEn": "Al-Insan — The Human",
       "hafsStartPage": 578,
       "hafsEndPage": 580,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/578"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/578"
     },
     {
       "number": 77,
@@ -616,7 +616,7 @@
       "nameEn": "Al-Mursalat — The Messengers",
       "hafsStartPage": 580,
       "hafsEndPage": 581,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/580"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/580"
     },
     {
       "number": 78,
@@ -624,7 +624,7 @@
       "nameEn": "An-Naba — The Tidings",
       "hafsStartPage": 582,
       "hafsEndPage": 583,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/582"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/582"
     },
     {
       "number": 79,
@@ -632,7 +632,7 @@
       "nameEn": "An-Nazi'at — Those Who Drag Forth",
       "hafsStartPage": 583,
       "hafsEndPage": 584,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/583"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/583"
     },
     {
       "number": 80,
@@ -640,7 +640,7 @@
       "nameEn": "Abasa — He Frowned",
       "hafsStartPage": 585,
       "hafsEndPage": 585,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/585"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/585"
     },
     {
       "number": 81,
@@ -648,7 +648,7 @@
       "nameEn": "At-Takwir — The Overthrowing",
       "hafsStartPage": 586,
       "hafsEndPage": 586,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/586"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/586"
     },
     {
       "number": 82,
@@ -656,7 +656,7 @@
       "nameEn": "Al-Infitar — The Cleaving",
       "hafsStartPage": 587,
       "hafsEndPage": 587,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/587"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/587"
     },
     {
       "number": 83,
@@ -664,7 +664,7 @@
       "nameEn": "Al-Mutaffifin — The Defrauding",
       "hafsStartPage": 587,
       "hafsEndPage": 589,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/587"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/587"
     },
     {
       "number": 84,
@@ -672,7 +672,7 @@
       "nameEn": "Al-Inshiqaq — The Splitting Asunder",
       "hafsStartPage": 589,
       "hafsEndPage": 589,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/589"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/589"
     },
     {
       "number": 85,
@@ -680,7 +680,7 @@
       "nameEn": "Al-Buruj — The Constellations",
       "hafsStartPage": 590,
       "hafsEndPage": 590,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/590"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/590"
     },
     {
       "number": 86,
@@ -688,7 +688,7 @@
       "nameEn": "At-Tariq — The Nightcomer",
       "hafsStartPage": 591,
       "hafsEndPage": 591,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/591"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/591"
     },
     {
       "number": 87,
@@ -696,7 +696,7 @@
       "nameEn": "Al-A'la — The Most High",
       "hafsStartPage": 591,
       "hafsEndPage": 592,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/591"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/591"
     },
     {
       "number": 88,
@@ -704,7 +704,7 @@
       "nameEn": "Al-Ghashiyah — The Overwhelming",
       "hafsStartPage": 592,
       "hafsEndPage": 592,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/592"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/592"
     },
     {
       "number": 89,
@@ -712,7 +712,7 @@
       "nameEn": "Al-Fajr — The Dawn",
       "hafsStartPage": 593,
       "hafsEndPage": 594,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/593"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/593"
     },
     {
       "number": 90,
@@ -720,7 +720,7 @@
       "nameEn": "Al-Balad — The City",
       "hafsStartPage": 594,
       "hafsEndPage": 594,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/594"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/594"
     },
     {
       "number": 91,
@@ -728,7 +728,7 @@
       "nameEn": "Ash-Shams — The Sun",
       "hafsStartPage": 595,
       "hafsEndPage": 595,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/595"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/595"
     },
     {
       "number": 92,
@@ -736,7 +736,7 @@
       "nameEn": "Al-Layl — The Night",
       "hafsStartPage": 595,
       "hafsEndPage": 596,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/595"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/595"
     },
     {
       "number": 93,
@@ -744,7 +744,7 @@
       "nameEn": "Ad-Duhaa — The Morning Hours",
       "hafsStartPage": 596,
       "hafsEndPage": 596,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/596"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/596"
     },
     {
       "number": 94,
@@ -752,7 +752,7 @@
       "nameEn": "Ash-Sharh — The Relief",
       "hafsStartPage": 596,
       "hafsEndPage": 596,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/596"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/596"
     },
     {
       "number": 95,
@@ -760,7 +760,7 @@
       "nameEn": "At-Tin — The Fig",
       "hafsStartPage": 597,
       "hafsEndPage": 597,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/597"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/597"
     },
     {
       "number": 96,
@@ -768,7 +768,7 @@
       "nameEn": "Al-'Alaq — The Clot",
       "hafsStartPage": 597,
       "hafsEndPage": 597,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/597"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/597"
     },
     {
       "number": 97,
@@ -776,7 +776,7 @@
       "nameEn": "Al-Qadr — The Power",
       "hafsStartPage": 598,
       "hafsEndPage": 598,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/598"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/598"
     },
     {
       "number": 98,
@@ -784,7 +784,7 @@
       "nameEn": "Al-Bayyinah — The Clear Evidence",
       "hafsStartPage": 598,
       "hafsEndPage": 599,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/598"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/598"
     },
     {
       "number": 99,
@@ -792,7 +792,7 @@
       "nameEn": "Az-Zalzalah — The Earthquake",
       "hafsStartPage": 599,
       "hafsEndPage": 599,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/599"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/599"
     },
     {
       "number": 100,
@@ -800,7 +800,7 @@
       "nameEn": "Al-'Adiyat — The Chargers",
       "hafsStartPage": 599,
       "hafsEndPage": 600,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/599"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/599"
     },
     {
       "number": 101,
@@ -808,7 +808,7 @@
       "nameEn": "Al-Qari'ah — The Striking Hour",
       "hafsStartPage": 600,
       "hafsEndPage": 600,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/600"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/600"
     },
     {
       "number": 102,
@@ -816,7 +816,7 @@
       "nameEn": "At-Takathur — The Competition",
       "hafsStartPage": 600,
       "hafsEndPage": 600,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/600"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/600"
     },
     {
       "number": 103,
@@ -824,7 +824,7 @@
       "nameEn": "Al-'Asr — The Time",
       "hafsStartPage": 601,
       "hafsEndPage": 601,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/601"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/601"
     },
     {
       "number": 104,
@@ -832,7 +832,7 @@
       "nameEn": "Al-Humazah — The Slanderer",
       "hafsStartPage": 601,
       "hafsEndPage": 601,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/601"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/601"
     },
     {
       "number": 105,
@@ -840,7 +840,7 @@
       "nameEn": "Al-Fil — The Elephant",
       "hafsStartPage": 601,
       "hafsEndPage": 601,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/601"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/601"
     },
     {
       "number": 106,
@@ -848,7 +848,7 @@
       "nameEn": "Quraysh — Quraysh",
       "hafsStartPage": 602,
       "hafsEndPage": 602,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/602"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/602"
     },
     {
       "number": 107,
@@ -856,7 +856,7 @@
       "nameEn": "Al-Ma'un — The Small Kindnesses",
       "hafsStartPage": 602,
       "hafsEndPage": 602,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/602"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/602"
     },
     {
       "number": 108,
@@ -864,7 +864,7 @@
       "nameEn": "Al-Kawthar — The Abundance",
       "hafsStartPage": 602,
       "hafsEndPage": 602,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/602"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/602"
     },
     {
       "number": 109,
@@ -872,7 +872,7 @@
       "nameEn": "Al-Kafirun — The Disbelievers",
       "hafsStartPage": 603,
       "hafsEndPage": 603,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/603"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/603"
     },
     {
       "number": 110,
@@ -880,7 +880,7 @@
       "nameEn": "An-Nasr — The Help",
       "hafsStartPage": 603,
       "hafsEndPage": 603,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/603"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/603"
     },
     {
       "number": 111,
@@ -888,7 +888,7 @@
       "nameEn": "Al-Masad — The Palm Fiber",
       "hafsStartPage": 603,
       "hafsEndPage": 603,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/603"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/603"
     },
     {
       "number": 112,
@@ -896,7 +896,7 @@
       "nameEn": "Al-Ikhlas — The Sincerity",
       "hafsStartPage": 604,
       "hafsEndPage": 604,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/604"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/604"
     },
     {
       "number": 113,
@@ -904,7 +904,7 @@
       "nameEn": "Al-Falaq — The Daybreak",
       "hafsStartPage": 604,
       "hafsEndPage": 604,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/604"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/604"
     },
     {
       "number": 114,
@@ -912,7 +912,7 @@
       "nameEn": "An-Nas — The Mankind",
       "hafsStartPage": 604,
       "hafsEndPage": 604,
-      "firstPageUrl": "https://qurancomplex.ly/page/hafs/604"
+      "firstPageUrl": "https://hafs.qurancomplex.ly/page/604"
     }
   ]
 }
