@@ -7,7 +7,7 @@ import { handleTelegramApi } from './telegram'
  */
 
 const DEFAULT_READER_BASE = 'https://gamingmonster2.github.io/hafs/'
-const ROUTER_VERSION = '6.2-per-host-sitemaps'
+const ROUTER_VERSION = '6.2.1-agent-index-cache-fix'
 const MAIN_ORIGIN = 'https://www.qurancomplex.ly'
 // مفتاح IndexNow عام للتحقق من ملكية النطاقات لدى محركات البحث (يُنشر علناً في /<key>.txt، ليس سراً).
 const INDEXNOW_KEY = 'a519dfa7fd6ccf1327221561bcc979fa'
@@ -971,28 +971,53 @@ function imageForRequestedPage(imageUrl, page, startPage) {
   return imageUrl.slice(0, numbered.index) + number + numbered[2]
 }
 
-/** ردّ JSON مضغوط لوكيل ذكي يطلب ?format=json على أي صفحة مصوّرة */
-async function pageJsonResponse(env, edition, page) {
+// كاش داخل ذاكرة الـ isolate حتى لا يُنزَّل ويُحلَّل ملف ~1MB في كل طلب وكيل
+let aiPagesIndexCache = null
+// وسيط في رابط الكاش لضمان تجاوز أي ردّ فشل قديم خُزّن في كاش الحافة بمفتاح الرابط القديم
+const AI_INDEX_CACHE_BUSTER = '2026-12-29-v1'
+
+/** فهرس ai/pages.json المشترك بين ?format=json وبيانات الروابط العميقة — لا يُخزَّن فيه أي ردّ غير 200 */
+async function loadAiPagesIndex(env) {
+  if (aiPagesIndexCache) return aiPagesIndexCache
   const base = new URL(env.READER_BASE || DEFAULT_READER_BASE)
   const target = new URL('ai/pages.json', base)
-  const source = await fetch(target.toString(), { cf: { cacheEverything: true, cacheTtl: 86400 } })
-  if (!source.ok) return json({ error: 'AI index unavailable', edition, page }, 503)
+  target.searchParams.set('qcv', AI_INDEX_CACHE_BUSTER)
+  const source = await fetch(target.toString(), {
+    // منع تتبع أي تحويل خارجي (مثل تحويل ly.id.ly السابق) وتخزين صفحة 404 النهائية في كاشنا
+    redirect: 'manual',
+    // كانت المشكلة cacheTtl: 86400 الذي يُبقي ردّ الفشل 24 ساعة؛ هنا 200 فقط تُخزَّن طويلاً ولا تُخزَّن 5xx
+    cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 3600, '404': 15, '500-599': 0 } },
+  })
+  if (!source.ok) return null
+  const data = await source.json().catch(() => null)
+  if (!data || typeof data !== 'object' || !data.editions || typeof data.editions !== 'object') return null
+  aiPagesIndexCache = data
+  return data
+}
 
-  const data = await source.json()
+/** ردّ JSON مضغوط لوكيل ذكي يطلب ?format=json على أي صفحة مصوّرة */
+async function pageJsonResponse(env, edition, page) {
+  const data = await loadAiPagesIndex(env)
+  if (!data) return json({ error: 'AI index unavailable', edition, page }, 503)
+
   const ed = data.editions?.[edition]
   if (!ed) return json({ error: 'unknown edition', edition }, 404)
 
   const surahs = ed.surahs || []
+  const maxPage = Number(ed.pageCount) || (surahs.length ? surahs[surahs.length - 1].endPage : page)
+  if (!Number.isInteger(page) || page < 1 || page > maxPage) {
+    return json({ error: 'page out of range', edition, page, maxPage }, 404)
+  }
   const found = surahs.find((s) => page >= s.page && page <= s.endPage)
-  const maxPage = ed.pageCount || (surahs.length ? surahs[surahs.length - 1].endPage : page)
+  const editionLabel = MUSHAF_SEO[edition]?.edition || edition
 
   return json({
     edition,
     page,
     host: ed.host,
     title: found
-      ? `سورة ${found.nameAr} (${found.nameEn}) — صفحة ${page} · ${edition}`
-      : `صفحة ${page} · ${edition}`,
+      ? `سورة ${found.nameAr} (${found.nameEn}) — صفحة ${page} · ${editionLabel}`
+      : `صفحة ${page} · ${editionLabel}`,
     surah: found
       ? { number: found.number, nameAr: found.nameAr, nameEn: found.nameEn }
       : null,
@@ -1025,25 +1050,26 @@ function setMetaTag(html, attribute, key, value) {
 
 /** بيانات صفحة مصوّرة من الفهرس الجاهز، تُحقن في HTML القارئ قبل تشغيل JavaScript */
 async function pageMetaFor(env, edition, page) {
-  const base = new URL(env.READER_BASE || DEFAULT_READER_BASE)
-  const source = await fetch(new URL('ai/pages.json', base).toString(), {
-    cf: { cacheEverything: true, cacheTtl: 86400 },
-  })
-  if (!source.ok) return null
-  const data = await source.json()
+  const data = await loadAiPagesIndex(env)
+  if (!data) return null
   const ed = data.editions?.[edition]
   if (!ed) return null
 
-  const surah = ed.surahs.find((item) => page >= item.page && page <= item.endPage)
-  const host = ed.host.replace(/^https?:\/\//, '')
+  const surahs = ed.surahs || []
+  const maxPage = Number(ed.pageCount) || (surahs.length ? surahs[surahs.length - 1].endPage : page)
+  if (!Number.isInteger(page) || page < 1 || page > maxPage) return null
+
+  const surah = surahs.find((item) => page >= item.page && page <= item.endPage)
+  const host = String(ed.host || `${edition}.qurancomplex.ly`).replace(/^https?:\/\//, '')
+  const editionLabel = MUSHAF_SEO[edition]?.edition || host
   const canonical = `https://${host}/page/${page}`
   const surahText = surah ? `سورة ${surah.nameAr}${surah.nameEn ? ` (${surah.nameEn})` : ''}` : ''
   const title = surahText
-    ? `${surahText} — صفحة ${page} — ${host} | Quran Complex`
-    : `صفحة ${page} — ${host} | Quran Complex`
+    ? `${surahText} — صفحة ${page} — ${editionLabel} | Quran Complex`
+    : `صفحة ${page} — ${editionLabel} | Quran Complex`
   const description = surah
-    ? `${surahText} — صفحة ${page}، الجزء ${surah.juz ?? '—'} من ${host}. صورة كاملة عالية الجودة للقراءة والمشاركة.`
-    : `صفحة ${page} من ${host} — صورة عالية الجودة للقراءة والمشاركة.`
+    ? `${surahText} — صفحة ${page}، الجزء ${surah.juz ?? '—'} من ${editionLabel}. صورة كاملة عالية الجودة للقراءة والمشاركة.`
+    : `صفحة ${page} من ${editionLabel} — صورة عالية الجودة للقراءة والمشاركة.`
   const image = surah ? imageForRequestedPage(surah.imageUrl, page, surah.page) : null
 
   return { title, description, canonical, image, surah, host }

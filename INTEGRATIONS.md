@@ -17,7 +17,7 @@ This project has no database and almost no server-side logic; its behaviour depe
 | Quran.com API v4 | surah/juz index generation (offline) | one-off | low |
 | Google Fonts | `Amiri`, `Cairo` webfonts on the landing page | runtime | cosmetic |
 | Pixabay | page-turn sound asset (licensed) | one-off | cosmetic |
-| `ly.id.ly` | current redirect target of the GitHub Pages origin | transit | **high** — see §3 |
+| `ly.id.ly` | custom domain of the separate `Gamingmonster2/pearl` project site (PEARL page) — **not** in the reader origin chain since 2026-12-29 | none for `qurancomplex.ly` | none for reader |
 
 ---
 
@@ -48,13 +48,13 @@ This project has no database and almost no server-side logic; its behaviour depe
 | Other branch | `assets-staging` | historical |
 | Actions | 3 workflows | `DEPLOYMENT.md` §2 |
 
-**Origin chain (verified 2026-12-25):**
+**Origin chain (verified live 2026-12-29):**
 
 ```
-https://gamingmonster2.github.io/hafs/  →301→  http://ly.id.ly/hafs/   (plain HTTP!)
+https://gamingmonster2.github.io/hafs/  →  HTTP 200 directly (HTTPS, no redirect)
 ```
 
-The Worker fetches `READER_BASE` from this origin. Consequences and fix options: `KNOWN_ISSUES.md` #10. This is the single most fragile link in the system: if GitHub Pages or `ly.id.ly` fails, every subdomain fails.
+The Worker fetches `READER_BASE` directly from `https://gamingmonster2.github.io/hafs/`. The earlier `301 → http://ly.id.ly/hafs/` redirect was caused by custom domain `ly.id.ly` on the user-site repository `Gamingmonster2/Gamingmonster2.github.io` (root `CNAME` file + Pages setting). On 2026-12-29 `ly.id.ly` was moved to project repository `Gamingmonster2/pearl` and removed from `Gamingmonster2/Gamingmonster2.github.io` (Pages still enabled on `main`). **Never add a custom domain to `Gamingmonster2/Gamingmonster2.github.io`**, or GitHub will 301-redirect all `github.io/hafs/` traffic to it again (see `DECISIONS.md` D3).
 
 ---
 

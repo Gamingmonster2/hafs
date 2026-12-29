@@ -106,7 +106,7 @@ hafs.qurancomplex.ly/?mushaf=hafs&page=1
   ├─ ?page=1 → fetch ai/pages.json → applyPageMeta()             L1188
   ├─ Cache-Control: no-store for root HTML, 3600s for static,
   │   604800s for content-hashed assets                          L1165–1172
-  └─ X-QC-Router: 6.1-glass-previews header on every response    L1180
+  └─ X-QC-Router header on responses (6.2-per-host-sitemaps in the 2026-12-29 deploy; 6.2.1-agent-index-cache-fix adds the ai/pages.json cache fix)
 ```
 
 `X-QC-Router` is the quickest way to tell whether a response came from this Worker.

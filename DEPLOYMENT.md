@@ -39,7 +39,7 @@ This is the **only working deployment pipeline** and it is also what feeds `READ
 | Steps | checkout → `cloudflare/wrangler-action@v3` running `deploy --config wrangler.toml` (+ `--var READER_BASE:<url>` only if the repository variable `READER_BASE` is set) |
 | Secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
 | Variables | `READER_BASE` (optional) |
-| Last observed state | ❌ failure — see `KNOWN_ISSUES.md` #1 |
+| Last observed state | ❌ failure — `CLOUDFLARE_API_TOKEN` missing/empty in Actions (verified 2026-12-29 in run `52363115066` logs), see `KNOWN_ISSUES.md` #1 |
 
 Note: this workflow performs **no** typecheck and **no** build before deploying; it uploads `worker/index.js` directly.
 
@@ -178,6 +178,9 @@ git status             # confirm no unintended tracked changes under public/
   ```
   Google and Bing Webmaster Tools sitemap submission still requires the owner's verified accounts.
 
+  **First-run key verification delay (observed 2026-12-29):** on the first run for these hosts `www` returned `HTTP 202` and the 21 subdomains returned `HTTP 403` with `SiteVerificationNotCompleted` even though `/<key>.txt` was already live (200) on every host. IndexNow needed ~3 minutes to crawl and verify the key files asynchronously. Re-running `npm run indexnow` after ~3 minutes returned **HTTP 200 on all 22 hosts**. If you see `SiteVerificationNotCompleted`, wait a few minutes and retry — do not unpublish Pages or move `CNAME` files.
+
+
 ---
 
 ## 9. Environment-specific notes
@@ -185,6 +188,6 @@ git status             # confirm no unintended tracked changes under public/
 | Environment | URL | Notes |
 | --- | --- | --- |
 | Production | `https://www.qurancomplex.ly/` + 21 edition subdomains | Worker front door |
-| Reader origin | `https://gamingmonster2.github.io/hafs/` | Redirects to `http://ly.id.ly/hafs/` — see `KNOWN_ISSUES.md` #10 |
+| Reader origin | `https://gamingmonster2.github.io/hafs/` | Serves 200 directly over HTTPS with no redirect (verified 2026-12-29). `ly.id.ly` now belongs to separate repo `Gamingmonster2/pearl`, not `hafs`. |
 | Worker direct | `aether.safealigoog.workers.dev` | **Verified 2026-12-25: returns HTTP 404 (17-byte plain-text body) for both `/` and `/health`.** `workers_dev` is not enabled in `wrangler.toml`, so diagnostics must go through a routed subdomain (`https://hafs.qurancomplex.ly/health`). |
 | Local | `npm run dev` | No Worker; subdomain routing and server-side meta are not simulated |

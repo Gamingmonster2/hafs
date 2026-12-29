@@ -40,7 +40,7 @@ The Worker proxies every reader asset from `https://gamingmonster2.github.io/haf
 
 **Why:** the Worker is a thin edge router; the static build already needed a public host, and GitHub Pages is free and tied to the repository. `vite.config.ts` sets `base: './'` precisely so the same build works under a subpath.
 
-**Trade-off accepted:** the Reader's availability now depends on GitHub Pages, and the origin currently `301`-redirects to `http://ly.id.ly/hafs/` (plain HTTP) — see `KNOWN_ISSUES.md` #10. `wrangler.toml` L38–39 records the intended alternative: switch `READER_BASE` to a Cloudflare Pages project once `deploy.yml` works.
+**Trade-off accepted:** the Reader's availability depends on GitHub Pages and on `Gamingmonster2.github.io` keeping **no user-site custom domain**. On 2026-12-25/28 the origin `301`-redirected to `http://ly.id.ly/hafs/` (plain HTTP, then 404) only because `ly.id.ly` was set as custom domain on the user-site repository `Gamingmonster2/Gamingmonster2.github.io` (with a root `CNAME` file there). Fixed 2026-12-29 (see `KNOWN_ISSUES.md` Resolved table, former #10): `ly.id.ly` moved to project repository `Gamingmonster2/pearl`, user-site custom domain removed, and `https://gamingmonster2.github.io/hafs/` now serves 200 directly over HTTPS. **Rule:** never put a custom domain (or `CNAME` file) on `Gamingmonster2/Gamingmonster2.github.io`, because GitHub then 301-redirects all `gamingmonster2.github.io/*` paths including `/hafs/`. `wrangler.toml` L38–39 records the optional alternative: switch `READER_BASE` to a Cloudflare Pages project once `deploy.yml` works.
 
 ---
 

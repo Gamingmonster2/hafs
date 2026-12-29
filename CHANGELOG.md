@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow Conventional Commits wording used in the Git history.
 
-**Documentation updated:** 2026-12-28
+**Documentation updated:** 2026-12-29
 
 > **Versioning note (verified):** the repository contains **no Git tags**. The version `2.0.0` below is taken from `CITATION.cff` (`version: 2.0.0`, `date-released: 2026-11-21`). Older releases were never tagged in Git.
 
@@ -12,6 +12,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow 
 ## [Unreleased]
 
 Changes committed after 2026-11-21 that are not part of a released version.
+
+### Fixed
+- **Agent JSON endpoint and deep-link SEO metadata blocked by a poisoned 24-hour edge cache** (2026-12-29, `worker/index.js` router `6.2.1-agent-index-cache-fix`): `?format=json` returned `503 {"error":"AI index unavailable"}` and `/?page=N` on subdomains served the generic edition title with canonical `/`, even though `/ai/pages.json` itself served `200`. Cause: both `pageJsonResponse` and `pageMetaFor` fetched `ai/pages.json` with `cf: { cacheEverything: true, cacheTtl: 86400 }` and default `redirect: 'follow'`; during the `ly.id.ly` origin-redirect window they followed the 301 to `http://ly.id.ly/hafs/ai/pages.json` (404) and Cloudflare cached that failure under the original URL key for 24 hours. Fix: shared `loadAiPagesIndex()` with a new cache-busting query key (`qcv`), `redirect: 'manual'`, `cacheTtlByStatus: { '200-299': 3600, '404': 15, '500-599': 0 }` (failures never cached for a day), per-isolate memory cache, page-range validation returning `404` `page out of range` (previously `200` with `surah: null`), and human edition labels in titles. Docs also corrected for retired sitemaps and the non-existent `TEXT_TRIAL_EDITIONS` `<dialog>` trial. Local verification: 17/17 Worker checks, `npm run typecheck`, `wrangler deploy --dry-run`. Deployed manually to production Worker `aether` (Version ID `bae2fea0-1620-441a-9927-1310b6268972`) with explicit user authorization.
 
 ### Added
 - **Shared Telegram contact bot** (2026-12-21, `1c7bfeed`): one bot for all subdomains with `site` and `section` labels; endpoints `POST /api/feedback`, `/api/message`, `/api/comment` (see `API.md`).
@@ -31,6 +34,11 @@ Changes committed after 2026-11-21 that are not part of a released version.
 - **Hafs edition default** (2026-12-24, `a7a3b833`): `mushaf = ROUTES[hostname] || 'hafs'` so an unmapped host falls back to the Hafs edition instead of `undefined`.
 - **Douri host typo and broken juz pages** (2026-12-28): `duri.qurancomplex.ly` corrected to `douri.qurancomplex.ly` in `README.md`, `src/App.tsx`, `src/seo.ts`, `scripts/build-seo.mjs`, and `worker/index.js` (`ROUTES` now matches `wrangler.toml` exactly); `/juz-29` and `/juz-30` 301 to `/juz-tabarak` and `/juz-amma`; `/riwayah/duri` 301 to `/riwayah/douri`; `/page/<id>/<n>` on `www` 301 to the edition's canonical page.
 - **True 404 instead of soft-404** (2026-12-28): unknown `www` paths now return an Arabic 404 page with HTTP 404; the landing page is served only at `/`.
+- **Reader origin `ly.id.ly` redirect eliminated at its real source** (2026-12-29): `ly.id.ly` was not in this repository — it was the custom domain (and root `CNAME` file) of the user-site repository `Gamingmonster2/Gamingmonster2.github.io`, which made GitHub 301-redirect every `gamingmonster2.github.io/hafs/*` request to `http://ly.id.ly/hafs/*` (404). Moved `ly.id.ly` (and PEARL `index.html`) to dedicated project repository `Gamingmonster2/pearl`, removed `CNAME`/`cname` from `Gamingmonster2.github.io` (Pages left enabled), and requested a fresh Pages build for `hafs` (`gh-pages`). `https://gamingmonster2.github.io/hafs/` now serves 200 directly over HTTPS with no redirect; `ly.id.ly` serves PEARL with 200.
+
+### Deployed / Operations (2026-12-29)
+- **Worker `6.2-per-host-sitemaps` live on production** (`aether`, Version ID `faceb9f6-6fab-445c-b3b6-2ef50f34c63f`): manual `npx wrangler deploy --config wrangler.toml` after `pages-preview.yml` published the new sitemaps to `gh-pages`. Verified live on all 22 hosts: strict single-host `robots.txt` and `sitemap.xml`, canonical links, 301 legacy/juz redirects, real 404s, and `/<INDEXNOW_KEY>.txt` = 200.
+- **IndexNow submission completed for all 22 hosts**: initial run returned `202` (`www`) and `403 SiteVerificationNotCompleted` (21 subdomains) pending async key verification; retry after ~3 minutes returned **HTTP 200 on all 22 hosts** (18,922 URLs total).
 
 ---
 

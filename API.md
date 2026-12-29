@@ -93,9 +93,9 @@ curl -s https://hafs.qurancomplex.ly/health
 {
   "ok": true,
   "host": "hafs.qurancomplex.ly",
-  "router": "6.1-glass-previews",
+  "router": "6.2.1-agent-index-cache-fix",
   "readerBase": "https://gamingmonster2.github.io/hafs/",
-  "routes": ["hafs.qurancomplex.ly", "…22 entries…"]
+  "routes": ["hafs.qurancomplex.ly", "…21 edition entries (excludes www)…"]
 }
 ```
 

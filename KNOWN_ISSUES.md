@@ -1,6 +1,6 @@
 # Known Issues
 
-**Documentation updated:** 2026-12-28
+**Documentation updated:** 2026-12-29
 Every entry states **what is known** and **what is not**. Where a cause could not be verified it says so explicitly — do not invent one.
 
 ---
@@ -9,16 +9,15 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 
 | # | Severity | Issue | Status |
 | --- | --- | --- | --- |
-| 1 | Critical | Automated Worker deploy (`deploy-worker.yml`) fails on every run | Open — cause of failure not verified |
-| 2 | Critical | Cloudflare Pages deploy (`deploy.yml`) has been failing since 2026-11-21 | Open — cause not verified |
-| 3 | High | Live Worker is deployed manually (automated deploy broken); 6.2 sitemap changes pending deploy | Open |
+| 1 | Critical | Automated Worker deploy (`deploy-worker.yml`) fails on every run | Open — cause verified: missing `CLOUDFLARE_API_TOKEN` in Actions |
+| 2 | Critical | Cloudflare Pages deploy (`deploy.yml`) has been failing since 2026-11-21 | Open — cause verified: missing `CLOUDFLARE_API_TOKEN` in Actions |
+| 3 | High | Live Worker is deployed manually (automated deploy broken) | Open — 6.2 deployed manually on 2026-12-29; future edits still need manual deploy |
 | 4 | Medium | `duri.qurancomplex.ly` is mapped in code but has no route | Resolved 2026-12-28 (mapping removed) |
 | 5 | Medium | `origin/main` is 9 commits behind `reader-preview` (default branch) | Open |
 | 6 | Medium | `README.md` documents a feature that does not exist | Open |
 | 7 | Low | `README.md` edition table lists the wrong host for `douri` | Resolved 2026-12-28 |
 | 8 | Medium | No automated tests and no linter | Open |
 | 9 | Medium | `npm run check:mushaf` fails for all `warsh` URLs | Open — may be transient/external |
-| 10 | Medium | Reader origin redirects to plain HTTP | Open |
 | 11 | Low | Helper scripts not wired to any npm script | Open |
 | 12 | Low | `CONTACT.md` is an unfilled template | Open |
 | 13 | Unknown | Telegram contact secrets may not be configured | Not verifiable from the repository |
@@ -40,9 +39,7 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 
 **Known:** the 2026-12-24 failure was caused by a genuine syntax error in `worker/index.js` (`Syntax error "|"`, reproduced locally with `npx wrangler deploy --dry-run` and fixed in `41d43871` on 2026-12-25). After that fix, `wrangler deploy --config wrangler.toml --dry-run` succeeds locally — **yet the 2026-12-25 run still failed at the same step**.
 
-**Unknown:** the exact error message. Job logs are only visible to repository administrators (`GET …/actions/jobs/<id>/logs` returns 403 without admin rights), and no `gh` CLI is available in this environment.
-
-**Most likely but UNVERIFIED:** the `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` repository secrets are missing, expired, or lack the `Edit Cloudflare Workers` + `Edit Cloudflare Workers Routes` permissions. Alternative possibilities include a failure inside `wrangler-action@v3` itself. **Do not treat any of these as confirmed.**
+**Cause verified from job logs (2026-12-29, run `52363115066` for commit `c7c89217` fetched with an admin credential):** Wrangler fails with `[ERROR] In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN environment variable for wrangler to work.` Logs also show `npm error npx canceled due to missing packages and no YES option: ["wrangler@4.177.0"]` before `wrangler-action` retries. The decisive Wrangler error is an empty/unset `CLOUDFLARE_API_TOKEN` environment variable in GitHub Actions (GitHub repository secrets exist only as names in docs; the secret value passed from `${{ secrets.CLOUDFLARE_API_TOKEN }}` is empty or unset).
 
 **Impact:** every push to `reader-preview`/`main` that touches `worker/**` or `wrangler.toml` silently leaves production unchanged.
 
@@ -62,22 +59,23 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 | 2026-11-27 19:26 | `2d8c46ff` |
 | 2026-11-21 20:26 | `bb9879a3` |
 
-**Unknown:** cause (same log-access limitation as #1). Likely the same secret problem.
+**Cause verified from job logs (2026-12-29, run `46056742190` on `main` commit `2d8c46f`):** same root blocker as #1 — Wrangler exits with `[ERROR] In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN environment variable for wrangler to work.` (plus the same non-fatal `npx` missing-packages message). Also note `deploy.yml` triggers only on `main`, `preview/**`, `dev` — not `reader-preview`.
 
-**Impact:** the Cloudflare Pages project (`vars.CF_PAGES_PROJECT`, fallback `qurancomplex-preview`) is not being updated. The production main site is served by the **Worker's embedded landing page**, not by Pages, so the visible site is unaffected — but any plan to move `READER_BASE` to Pages (see `DECISIONS.md` D3) is blocked until this works.
+**Impact:** the Cloudflare Pages project (`vars.CF_PAGES_PROJECT`, fallback `qurancomplex-preview`) does not exist (`qurancomplex-preview.pages.dev` did not resolve in DNS when checked 2026-12-29) and is not being updated. The production main site is served by the **Worker's embedded landing page**, not by Pages, so the visible site is unaffected — but any plan to move `READER_BASE` to Pages (see `DECISIONS.md` D3) is blocked until this works.
 
 ---
 
 ## 3. High — Live Worker is deployed manually (automated deploy broken)
 
 **Observed:**
-- On 2026-12-25 a manual `npx wrangler deploy --config wrangler.toml` succeeded (Version ID `79232247-96d2-4ba5-83be-f9aeb037777f`) and brought the live Worker up to date with `worker/index.js` at that time (`6.1-glass-previews`).
-- Automated deployment (#1) is still broken, so any later change to `worker/index.js` or `wrangler.toml` requires another manual deploy.
-- As of 2026-12-28 the repository contains the un-deployed `6.2-per-host-sitemaps` changes (per-host sitemaps and robots, real 404, IndexNow key file, canonical fixes). They are verified locally but **not yet live**.
+- On 2026-12-25 a manual deploy brought the live Worker to `6.1-glass-previews` (Version ID `79232247-96d2-4ba5-83be-f9aeb037777f`).
+- On **2026-12-29** a manual `npx wrangler deploy --config wrangler.toml` deployed **`6.2-per-host-sitemaps`** (Version ID `faceb9f6-6fab-445c-b3b6-2ef50f34c63f`). Verified live: `/health` reports `router: 6.2-per-host-sitemaps`, `routes` has the 21 edition hosts (no `duri`), and all 22 hosts serve strict single-host `robots.txt` and `/sitemap.xml` with HTTP 200.
+- Later on **2026-12-29** another authorized manual deploy brought the live Worker to **`6.2.1-agent-index-cache-fix`** (Version ID `bae2fea0-1620-441a-9927-1310b6268972`), fixing the poisoned `ai/pages.json` edge cache (see Resolved table).
+- Automated deployment (#1) is still broken, so any later change to `worker/index.js` or `wrangler.toml` still requires another manual deploy.
 
-**Impact:** sitemap/SEO routing changes are not live until both (a) `pages-preview.yml` publishes the new `/sitemaps/*.xml` files to `gh-pages` and (b) the Worker is deployed manually.
+**Impact:** future sitemap/SEO routing changes are not live until both (a) `pages-preview.yml` publishes the new files to `gh-pages` and (b) the Worker is deployed manually.
 
-**Fix:** repair #1, then deploy once from a trusted checkout: `npx wrangler deploy --config wrangler.toml` (requires explicit authorization — see `AGENTS.md` rule 3).
+**Fix:** repair #1 (set a valid `CLOUDFLARE_API_TOKEN` secret in GitHub Actions), then automated deploys can resume. Manual deploy remains `npx wrangler deploy --config wrangler.toml` (requires explicit authorization — see `AGENTS.md` rule 3).
 
 ---
 
@@ -141,19 +139,6 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 
 ---
 
-## 10. Medium — Reader origin redirects to plain HTTP
-
-**Observed (2026-12-25/28):**
-- `https://gamingmonster2.github.io/hafs/` returns `301 → http://ly.id.ly/hafs/` (HTTP, not HTTPS). The Worker fetches `READER_BASE` from this origin and follows the redirect automatically, so the live reader works.
-- `https://ly.id.ly/hafs/...` also returns `200` directly over HTTPS; `origin/gh-pages` in **this** repository has no `CNAME` file.
-- `ly.id.ly` appears to be a custom domain configured in the GitHub Pages settings of the external repository `Gamingmonster2/hafs` (**not verifiable from this repository's files**, since that repo's settings are outside this checkout).
-
-**Impact:** the reader's content source depends on a redirect to a third-party hostname that currently responds over plain HTTP; availability and integrity of every subdomain depend on it.
-
-**Fix options (owner decision):** point `READER_BASE` at a stable HTTPS origin (a working Cloudflare Pages project, or fix the `gh-pages` custom-domain configuration), or remove the `ly.id.ly` redirect. Do not change `READER_BASE` blindly — verify the new origin serves the full `dist/` tree first.
-
----
-
 ## 11. Low — Helper scripts not wired up
 
 **Observed:** no npm script and no workflow invokes `scripts/make-preview-html.mjs`, `scripts/make-previews.py`, or `scripts/make-icons.ps1`. `preview.html` is therefore only regenerated manually and can drift from `worker/index.js`.
@@ -185,5 +170,7 @@ Every entry states **what is known** and **what is not**. Where a cause could no
 | Date | Issue | Resolution |
 | --- | --- | --- |
 | 2026-12-25 | `worker/index.js` contained literal escape text (`\|\| \x27hafs\x27`) and a UTF-8 BOM, failing every Worker build with `Syntax error "\|"` | Fixed in `41d43871`; verified locally with `npx wrangler deploy --config wrangler.toml --dry-run` (build succeeds) |
-| 2026-12-28 | Mixed-host `sitemap-mushafs.xml` / `sitemap-pages.xml` listed URLs on foreign hosts and `?mushaf=` query strings, 749 dead `duri.qurancomplex.ly` URLs, and cross-host canonicals | Replaced with strictly single-host sitemaps (`/sitemap.xml` + `/robots.txt` per host, `/sitemaps/main.xml` and `/sitemaps/<id>.xml`), canonical `www` for the landing page and `/page/<n>` for editions, retired the two mixed sitemaps; verified locally (56/56 Worker checks + full sitemap audit). **Pending push + manual Worker deploy to go live.** |
-| 2026-12-28 | `www/qurancomplex.ly/juz-29` and `/juz-30` returned 404; bogus `www` paths returned `landingHtml` with HTTP 200 (soft-404) | `/juz-29` → `/juz-tabarak` and `/juz-30` → `/juz-amma` 301 redirects, landing links corrected, and genuine Arabic 404 for unknown `www` paths. **Pending manual Worker deploy.** |
+| 2026-12-28 | Mixed-host `sitemap-mushafs.xml` / `sitemap-pages.xml` listed URLs on foreign hosts and `?mushaf=` query strings, 749 dead `duri.qurancomplex.ly` URLs, and cross-host canonicals | Replaced with strictly single-host sitemaps (`/sitemap.xml` + `/robots.txt` per host, `/sitemaps/main.xml` and `/sitemaps/<id>.xml`), canonical `www` for the landing page and `/page/<n>` for editions, retired the two mixed sitemaps; verified locally (56/56 Worker checks + full sitemap audit). **Pushed in `c7c89217` and live in production since 2026-12-29 (Worker `6.2-per-host-sitemaps`, Version `faceb9f6-6fab-445c-b3b6-2ef50f34c63f`).** |
+| 2026-12-28 | `www.qurancomplex.ly/juz-29` and `/juz-30` returned 404; bogus `www` paths returned `landingHtml` with HTTP 200 (soft-404) | `/juz-29` → `/juz-tabarak` and `/juz-30` → `/juz-amma` 301 redirects, landing links corrected, and genuine Arabic 404 for unknown `www` paths. **Live in production since 2026-12-29 (verified HTTP 301 and HTTP 404 on `www`).** |
+| 2026-12-29 | `?format=json` returned `503 AI index unavailable` and `/?page=N` on subdomains returned generic title + canonical `/` while `/ai/pages.json` itself returned 200 | Root cause: `pageJsonResponse` and `pageMetaFor` fetched `ai/pages.json` with `cacheTtl: 86400` and `redirect: 'follow'` (default); during the `ly.id.ly` redirect window they followed 301 → `http://ly.id.ly/hafs/ai/pages.json` (404) and Cloudflare cached the failure for 24 hours. Fixed in `worker/index.js` (`6.2.1-agent-index-cache-fix`): shared `loadAiPagesIndex()` with new cache-buster query param, `redirect: 'manual'`, `cacheTtlByStatus` (2xx: 3600s, 404: 15s, 5xx: 0s), in-memory index cache, `404` for out-of-range pages, edition labels in titles. **Deployed to production (Worker `aether`, Version `bae2fea0-1620-441a-9927-1310b6268972`) and verified live with explicit user authorization.** |
+| 2026-12-29 | Reader origin `https://gamingmonster2.github.io/hafs/` returned `301 → http://ly.id.ly/hafs/` (plain HTTP, and later 404) — former issue **#10** | Root cause verified via GitHub API + uncached requests: `ly.id.ly` was custom domain (`cname: "ly.id.ly"`) **and** root `CNAME` file on the **user-site** repository `Gamingmonster2/Gamingmonster2.github.io` (`index.html` = PEARL page). GitHub therefore 301-redirected every `gamingmonster2.github.io/<path>` to `http://ly.id.ly/<path>` at origin (`Age: 0`), independent of `hafs` (whose `cname` was already `null` and which has no `CNAME` file). Resolution: created project repo `Gamingmonster2/pearl` with byte-identical PEARL `index.html` (git blob sha `5d6eb1e7…`, 37,732 bytes) and `CNAME` = `ly.id.ly`, enabled Pages from `main` `/`, deleted `CNAME` from `Gamingmonster2.github.io` (`cname` became `null`, Pages still enabled on `main` `/`), attached `ly.id.ly` to `pearl` via `PUT .../pages {cname:"ly.id.ly"}`, then requested a fresh `POST .../pages/builds` for `hafs` (`gh-pages`) to re-register its published site record. Verified live: `https://gamingmonster2.github.io/hafs/` = **200 direct** (no redirect); all 22 sitemaps on source 200; `https://ly.id.ly/`, `http://ly.id.ly/`, and `https://gamingmonster2.github.io/` all **200** serving PEARL. `READER_BASE` in `wrangler.toml` unchanged. |
